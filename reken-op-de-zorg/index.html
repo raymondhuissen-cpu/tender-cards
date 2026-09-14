@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Reken op de zorg — Medische rekenhulp voor verpleegkundigen en verzorgenden. Zeker rekenen. Veilige zorg.">
+  <meta name="theme-color" content="#0E7490">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Reken op de zorg">
+  <title>Reken op de zorg</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Desktop zijnavigatie (verborgen op mobiel) -->
+    <nav class="side-nav" id="sideNav" aria-label="Hoofdnavigatie">
+      <div class="side-nav-header">
+        <div class="side-nav-logo">
+          <span class="logo-icon">🏥</span>
+          <div>
+            <div class="logo-title">Reken op de zorg</div>
+            <div class="logo-tagline">Zeker rekenen. Veilige zorg.</div>
+          </div>
+        </div>
+      </div>
+      <ul class="side-nav-list" role="list">
+        <li>
+          <button class="side-nav-item active" data-view="home" onclick="Router.navigate('home')" aria-label="Home">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span class="nav-label">Home</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-item" data-view="search" onclick="Router.navigate('search')" aria-label="Zoeken">
+            <span class="nav-icon" aria-hidden="true">🔍</span>
+            <span class="nav-label">Zoeken</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-item" data-view="oefenen" onclick="Router.navigate('oefenen')" aria-label="Oefenen">
+            <span class="nav-icon" aria-hidden="true">📝</span>
+            <span class="nav-label">Oefenen</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-item" data-view="formulas" onclick="Router.navigate('formulas')" aria-label="Formules">
+            <span class="nav-icon" aria-hidden="true">📚</span>
+            <span class="nav-label">Formules</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-item" data-view="favorites" onclick="Router.navigate('favorites')" aria-label="Favorieten">
+            <span class="nav-icon" aria-hidden="true">⭐</span>
+            <span class="nav-label">Favorieten</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-item" data-view="profile" onclick="Router.navigate('profile')" aria-label="Profiel en instellingen">
+            <span class="nav-icon" aria-hidden="true">👤</span>
+            <span class="nav-label">Profiel</span>
+          </button>
+        </li>
+      </ul>
+      <div class="side-nav-footer">
+        <p class="side-nav-disclaimer">Uitsluitend ter ondersteuning. Altijd verificeren met officiële protocollen.</p>
+      </div>
+    </nav>
+
+    <!-- Hoofdinhoud -->
+    <main class="main-content" id="appContent" role="main" aria-live="polite" aria-atomic="false">
+      <!-- Inhoud wordt dynamisch ingevoegd door app.js -->
+      <div class="loading-state" id="loadingState">
+        <span class="loading-spinner" aria-hidden="true">⏳</span>
+        <p>Laden…</p>
+      </div>
+    </main>
+
+    <!-- Mobiele ondernavigatie -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobiele navigatie">
+      <button class="bottom-nav-item active" data-view="home" onclick="Router.navigate('home')" aria-label="Home">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="bottom-nav-item" data-view="oefenen" onclick="Router.navigate('oefenen')" aria-label="Oefenen">
+        <span class="nav-icon" aria-hidden="true">📝</span>
+        <span class="nav-label">Oefenen</span>
+      </button>
+      <button class="bottom-nav-item" data-view="formulas" onclick="Router.navigate('formulas')" aria-label="Formules">
+        <span class="nav-icon" aria-hidden="true">📚</span>
+        <span class="nav-label">Formules</span>
+      </button>
+      <button class="bottom-nav-item" data-view="favorites" onclick="Router.navigate('favorites')" aria-label="Favorieten">
+        <span class="nav-icon" aria-hidden="true">⭐</span>
+        <span class="nav-label">Favorieten</span>
+      </button>
+      <button class="bottom-nav-item" data-view="profile" onclick="Router.navigate('profile')" aria-label="Profiel">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span class="nav-label">Profiel</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Scripts in volgorde van afhankelijkheid -->
+  <script src="js/calculations.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/formulas.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
