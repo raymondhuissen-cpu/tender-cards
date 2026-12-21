@@ -45,7 +45,7 @@ const CALCS = {
     formulaId: 'eindtijd',
   },
   druppelsnelheid: {
-    id: 'druppelsnelheid', icon: 'bi-activity', color: '#007AFF', title: 'Druppelsnelheid',
+    id: 'druppelsnelheid', icon: 'bi-stopwatch', color: '#007AFF', title: 'Druppelsnelheid',
     subtitle: 'Volume + tijd + druppelfactor → druppels/min',
     category: 'infuus',
     formulaId: 'druppelsnelheid',
@@ -69,7 +69,7 @@ const CALCS = {
     formulaId: 'vloeibare-medicatie',
   },
   mg_per_ml: {
-    id: 'mg_per_ml', icon: 'bi-flask', color: '#34C759', title: 'mg/ml berekening',
+    id: 'mg_per_ml', icon: 'bi-droplet', color: '#34C759', title: 'mg/ml berekening',
     subtitle: 'Volume bij gegeven concentratie in mg/ml',
     category: 'medicatie',
     formulaId: 'mg-per-ml',
@@ -87,7 +87,7 @@ const CALCS = {
     formulaId: 'mg-per-kg-dag',
   },
   verdunning: {
-    id: 'verdunning', icon: 'bi-beaker', color: '#FF9500', title: 'Verdunning C₁V₁=C₂V₂',
+    id: 'verdunning', icon: 'bi-beaker', color: '#FF9500', title: 'Verdunnen',
     subtitle: 'Bereken onbekende verdunningswaarde',
     category: 'verdunning',
     formulaId: 'verdunning',
@@ -123,8 +123,8 @@ const CALCS = {
     formulaId: 'bsa',
   },
   kalium_deficit: {
-    id: 'kalium_deficit', icon: 'bi-heart-pulse-fill', color: '#5856D6', title: 'Kalium tekort',
-    subtitle: 'Hypokaliëmie — benodigde KCl suppletie (mmol)',
+    id: 'kalium_deficit', icon: 'bi-heart-pulse-fill', color: '#5856D6', title: 'Kalium infuus',
+    subtitle: 'Hoeveel ml uit een voorbereid kaliumzakje geven',
     category: 'dosering',
     formulaId: 'kalium',
   },
@@ -617,6 +617,24 @@ function renderMgPerKgDagForm() {
 
 function renderVerdunningForm() {
   return `<div class="calc-form" id="calcForm">
+    <div style="margin-bottom:16px">
+      <svg viewBox="0 0 280 90" style="width:100%;max-width:280px;display:block;margin:0 auto" aria-hidden="true">
+        <!-- Beaker 1: geconcentreerd -->
+        <rect x="10" y="20" width="80" height="60" rx="4" fill="#FF9500" opacity="0.15" stroke="#FF9500" stroke-width="2"/>
+        <rect x="10" y="40" width="80" height="40" rx="0 0 4 4" fill="#FF9500" opacity="0.5"/>
+        <text x="50" y="34" text-anchor="middle" font-size="10" fill="#FF9500" font-weight="700">C₁ · V₁</text>
+        <text x="50" y="68" text-anchor="middle" font-size="9" fill="white" font-weight="600">stock</text>
+        <!-- Pijl -->
+        <line x1="100" y1="50" x2="170" y2="50" stroke="#888" stroke-width="2" stroke-dasharray="4"/>
+        <polygon points="170,45 180,50 170,55" fill="#888"/>
+        <text x="140" y="44" text-anchor="middle" font-size="8" fill="#888">+ oplosmiddel</text>
+        <!-- Beaker 2: verdund -->
+        <rect x="190" y="10" width="80" height="70" rx="4" fill="#FF9500" opacity="0.08" stroke="#FF9500" stroke-width="2"/>
+        <rect x="190" y="55" width="80" height="25" rx="0 0 4 4" fill="#FF9500" opacity="0.25"/>
+        <text x="230" y="26" text-anchor="middle" font-size="10" fill="#FF9500" font-weight="700">C₂ · V₂</text>
+        <text x="230" y="68" text-anchor="middle" font-size="9" fill="#FF9500" font-weight="600">eindoplossing</text>
+      </svg>
+    </div>
     <div class="alert alert-info">
       <span class="alert-icon">ℹ️</span>
       <span>Laat precies één veld leeg — dat is de onbekende waarde die berekend wordt.</span>
@@ -855,37 +873,34 @@ function renderBsaForm() {
 
 function renderKaliumDeficitForm() {
   return `<div class="calc-form" id="calcForm">
-    <div class="form-group">
-      <label class="form-label">Gemeten kalium</label>
-      <span class="form-sublabel">Normaalwaarde: 3,5–5,0 mmol/L</span>
-      <div class="form-input-row">
-        <input class="form-input" type="number" id="actualK" placeholder="bijv. 3.1" min="0" max="10" step="0.1">
-        <span class="unit-label">mmol/L</span>
-      </div>
-      <div class="field-error" id="err-actualK" hidden></div>
+    <div class="alert alert-info" style="margin-bottom:16px">
+      <span class="alert-icon">ℹ️</span>
+      <span>Vul de concentratie van het voorbereid infuuszakje in en de voorgeschreven dosis.</span>
     </div>
     <div class="form-group">
-      <label class="form-label">Streefwaarde</label>
-      <span class="form-sublabel">Gebruikelijk: 4,0 mmol/L</span>
+      <label class="form-label">Voorgeschreven dosis K⁺</label>
       <div class="form-input-row">
-        <input class="form-input" type="number" id="targetK" placeholder="4.0" value="4.0" min="3" max="6" step="0.1">
-        <span class="unit-label">mmol/L</span>
+        <input class="form-input" type="number" id="prescribedMmol" placeholder="bijv. 20" min="0" step="any">
+        <span class="unit-label">mmol</span>
       </div>
-      <div class="field-error" id="err-targetK" hidden></div>
+      <div class="field-error" id="err-prescribedMmol" hidden></div>
     </div>
     <div class="form-group">
-      <label class="form-label">Gewicht patiënt</label>
+      <label class="form-label">Infuuszak bevat</label>
+      <span class="form-sublabel">bijv. 40 mmol KCl in 1000 ml NaCl 0,9%</span>
       <div class="form-input-row">
-        <input class="form-input" type="number" id="weightKg" placeholder="bijv. 70" min="0" step="any">
-        <span class="unit-label">kg</span>
+        <input class="form-input" type="number" id="bagMmol" placeholder="40" min="0" step="any" style="max-width:90px">
+        <span class="unit-label">mmol in</span>
+        <input class="form-input" type="number" id="bagMl" placeholder="1000" min="0" step="any" style="max-width:100px">
+        <span class="unit-label">ml</span>
       </div>
-      <div class="field-error" id="err-weightKg" hidden></div>
+      <div class="field-error" id="err-bagMmol" hidden></div>
     </div>
     <div class="alert alert-warning" style="margin-bottom:12px">
       <span class="alert-icon">⚠️</span>
-      <span>Kalium-suppletie altijd onder medische supervisie. Nooit onverdund KCl IV toedienen.</span>
+      <span>Max. infusiesnelheid: 20 mmol/uur perifeer, 40 mmol/uur centraal. Nooit onverdund KCl IV.</span>
     </div>
-    <button class="calc-btn" onclick="calcKaliumDeficit()"><i class="bi bi-calculator-fill"></i> Bereken kalium tekort</button>
+    <button class="calc-btn" onclick="calcKaliumInfuus()"><i class="bi bi-calculator-fill"></i> Bereken toe te dienen ml</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -1327,16 +1342,21 @@ function calcBsa() {
   Storage.addRecent({ calcId: 'bsa', summary: `${weight} kg / ${height} cm = ${result.roundedResult} m²` });
 }
 
-function calcKaliumDeficit() {
-  const actualK = getVal('actualK');
-  const targetK = getVal('targetK') || 4.0;
-  const weightKg = getVal('weightKg');
-  const errors = Validation.validateKaliumDeficit({ actualK, targetK, weightKg });
+function calcKaliumInfuus() {
+  const prescribedMmol = getVal('prescribedMmol');
+  const bagMmol = getVal('bagMmol');
+  const bagMl = getVal('bagMl');
+  const errors = {};
+  if (!prescribedMmol || prescribedMmol <= 0) errors.prescribedMmol = 'Vul de voorgeschreven dosis in.';
+  if (!bagMmol || bagMmol <= 0) errors.bagMmol = 'Vul de hoeveelheid mmol in de zak in.';
+  if (!bagMl || bagMl <= 0) errors.bagMl = 'Vul het volume van de zak in.';
   if (Validation.hasErrors(errors)) { showErrors(errors); return; }
-  const result = Calculations.calculateKaliumDeficit({ actualK, targetK, weightKg });
+  const result = Calculations.calculateKaliumInfuus({ prescribedMmol, bagMmol, bagMl });
   showResultHtml(renderResult(result, 'kalium_deficit'));
-  Storage.addRecent({ calcId: 'kalium_deficit', summary: `K⁺ ${actualK} mmol/L, ${weightKg} kg → tekort ${result.roundedResult} mmol` });
+  Storage.addRecent({ calcId: 'kalium_deficit', summary: `${prescribedMmol} mmol K⁺ uit ${bagMmol} mmol/${bagMl} ml → ${result.roundedResult} ml` });
 }
+
+function calcKaliumDeficit() { calcKaliumInfuus(); }
 
 
 /* =============================================

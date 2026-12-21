@@ -570,6 +570,36 @@ const Calculations = {
     };
   },
 
+  // Kalium infuus dosering (uit voorbereid zakje)
+  calculateKaliumInfuus({ prescribedMmol, bagMmol, bagMl }) {
+    const volume = (prescribedMmol / bagMmol) * bagMl;
+    const rounded = this._round(volume, 1);
+    const rateWarning = `⚠️ Max. infusiesnelheid: 20 mmol/uur perifeer, 40 mmol/uur centraal. Nooit onverdund KCl IV toedienen.`;
+    const volumeWarning = rounded > bagMl
+      ? `⚠️ Berekend volume (${rounded} ml) is groter dan de zak (${bagMl} ml). Controleer of meerdere zakken nodig zijn.`
+      : null;
+    const warnings = [rateWarning];
+    if (volumeWarning) warnings.push(volumeWarning);
+    return {
+      type: 'kalium-infuus',
+      inputs: { prescribedMmol, bagMmol, bagMl },
+      formula: 'volume (ml) = (voorgeschreven mmol ÷ mmol in zak) × ml in zak',
+      steps: [
+        { label: 'Voorgeschreven dosis', value: `${prescribedMmol} mmol K⁺` },
+        { label: 'Concentratie infuuszak', value: `${bagMmol} mmol in ${bagMl} ml` },
+        { label: 'Concentratie per ml', value: `${this._round(bagMmol / bagMl, 3)} mmol/ml` },
+        { label: 'Formule', value: `(${prescribedMmol} ÷ ${bagMmol}) × ${bagMl}` },
+        { label: 'Toe te dienen volume', value: `${rounded} ml` },
+      ],
+      exactResult: volume,
+      roundedResult: rounded,
+      displayResult: `${rounded}`,
+      unit: 'ml',
+      isRounded: volume !== rounded,
+      warnings,
+    };
+  },
+
   // Max dosis controle
   checkMaxDose({ calculatedDose, maxDose, unit = 'mg' }) {
     const exceeded = calculatedDose > maxDose;
