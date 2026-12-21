@@ -27,49 +27,49 @@ const Router = {
    ============================================= */
 const CALCS = {
   pompstand: {
-    id: 'pompstand', icon: 'bi-droplet-fill', color: '#005AE0', title: 'Pompstand',
+    id: 'pompstand', icon: 'bi-droplet-fill', color: '#007AFF', title: 'Pompstand',
     subtitle: 'Volume + tijd → ml/uur',
     category: 'infuus',
     formulaId: 'pompstand',
   },
   toedieningsduur: {
-    id: 'toedieningsduur', icon: 'bi-hourglass-split', color: '#005AE0', title: 'Toedieningsduur',
+    id: 'toedieningsduur', icon: 'bi-hourglass-split', color: '#007AFF', title: 'Toedieningsduur',
     subtitle: 'Volume + pompstand → duur',
     category: 'infuus',
     formulaId: 'toedieningsduur',
   },
   eindtijd: {
-    id: 'eindtijd', icon: 'bi-clock-fill', color: '#005AE0', title: 'Eindtijd infuus',
+    id: 'eindtijd', icon: 'bi-clock-fill', color: '#007AFF', title: 'Eindtijd infuus',
     subtitle: 'Start + volume + pompstand → eindtijd',
     category: 'infuus',
     formulaId: 'eindtijd',
   },
   druppelsnelheid: {
-    id: 'druppelsnelheid', icon: 'bi-activity', color: '#005AE0', title: 'Druppelsnelheid',
+    id: 'druppelsnelheid', icon: 'bi-activity', color: '#007AFF', title: 'Druppelsnelheid',
     subtitle: 'Volume + tijd + druppelfactor → druppels/min',
     category: 'infuus',
     formulaId: 'druppelsnelheid',
   },
   druppels_conversie: {
-    id: 'druppels_conversie', icon: 'bi-arrow-left-right', color: '#005AE0', title: 'Druppels ↔ ml/uur',
+    id: 'druppels_conversie', icon: 'bi-arrow-left-right', color: '#007AFF', title: 'Druppels ↔ ml/uur',
     subtitle: 'Omrekenen tussen druppels/min en ml/uur',
     category: 'infuus',
     formulaId: 'druppelsnelheid',
   },
   tabletten: {
-    id: 'tabletten', icon: 'bi-capsule-pill', color: '#0A84FF', title: 'Tabletberekening',
+    id: 'tabletten', icon: 'bi-capsule-pill', color: '#34C759', title: 'Tabletberekening',
     subtitle: 'Voorgeschreven dosis ÷ tablet sterkte',
     category: 'medicatie',
     formulaId: 'tabletten',
   },
   vloeibare_med: {
-    id: 'vloeibare_med', icon: 'bi-eyedropper-fill', color: '#0A84FF', title: 'Vloeibare medicatie',
+    id: 'vloeibare_med', icon: 'bi-eyedropper-fill', color: '#34C759', title: 'Vloeibare medicatie',
     subtitle: 'Dosis uit suspensie of stroop berekenen',
     category: 'medicatie',
     formulaId: 'vloeibare-medicatie',
   },
   mg_per_ml: {
-    id: 'mg_per_ml', icon: 'bi-flask-fill', color: '#0A84FF', title: 'mg/ml berekening',
+    id: 'mg_per_ml', icon: 'bi-flask-fill', color: '#34C759', title: 'mg/ml berekening',
     subtitle: 'Volume bij gegeven concentratie in mg/ml',
     category: 'medicatie',
     formulaId: 'mg-per-ml',
@@ -87,13 +87,13 @@ const CALCS = {
     formulaId: 'mg-per-kg-dag',
   },
   verdunning: {
-    id: 'verdunning', icon: 'bi-beaker-fill', color: '#32ADE6', title: 'Verdunning C₁V₁=C₂V₂',
+    id: 'verdunning', icon: 'bi-beaker-fill', color: '#FF9500', title: 'Verdunning C₁V₁=C₂V₂',
     subtitle: 'Bereken onbekende verdunningswaarde',
     category: 'verdunning',
     formulaId: 'verdunning',
   },
   eenheden: {
-    id: 'eenheden', icon: 'bi-rulers', color: '#34AADC', title: 'Eenheden omrekenen',
+    id: 'eenheden', icon: 'bi-rulers', color: '#32ADE6', title: 'Eenheden omrekenen',
     subtitle: 'Gewicht, volume en tijdeenheden',
     category: 'eenheden',
     formulaId: 'eenheden-gewicht',
@@ -111,13 +111,13 @@ const CALCS = {
     formulaId: 'urineproductie',
   },
   bmi: {
-    id: 'bmi', icon: 'bi-person-arms-up', color: '#007AFF', title: 'BMI',
+    id: 'bmi', icon: 'bi-person-arms-up', color: '#FF2D55', title: 'BMI',
     subtitle: 'Body Mass Index',
     category: 'lichaam',
     formulaId: 'bmi',
   },
   bsa: {
-    id: 'bsa', icon: 'bi-person-bounding-box', color: '#007AFF', title: 'BSA',
+    id: 'bsa', icon: 'bi-person-bounding-box', color: '#FF2D55', title: 'BSA',
     subtitle: 'Lichaamsoppervlak (Mosteller)',
     category: 'lichaam',
     formulaId: 'bsa',
@@ -131,13 +131,13 @@ const CALCS = {
 };
 
 const CATEGORIES = [
-  { id: 'infuus', icon: 'bi-droplet-fill', color: '#005AE0', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
-  { id: 'medicatie', icon: 'bi-capsule-pill', color: '#0A84FF', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
+  { id: 'infuus', icon: 'bi-droplet-fill', color: '#007AFF', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
+  { id: 'medicatie', icon: 'bi-capsule-pill', color: '#34C759', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
   { id: 'dosering', icon: 'bi-calculator-fill', color: '#5856D6', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag','kalium_deficit'] },
-  { id: 'verdunning', icon: 'bi-beaker-fill', color: '#32ADE6', label: 'Verdunningen', calcs: ['verdunning'] },
-  { id: 'eenheden', icon: 'bi-rulers', color: '#34AADC', label: 'Eenheden', calcs: ['eenheden'] },
+  { id: 'verdunning', icon: 'bi-beaker-fill', color: '#FF9500', label: 'Verdunningen', calcs: ['verdunning'] },
+  { id: 'eenheden', icon: 'bi-rulers', color: '#32ADE6', label: 'Eenheden', calcs: ['eenheden'] },
   { id: 'vocht', icon: 'bi-water', color: '#30B0C7', label: 'Vochtbalans', calcs: ['vochtbalans','urineproductie'] },
-  { id: 'lichaam', icon: 'bi-person-fill', color: '#007AFF', label: 'Lichaam & gewicht', calcs: ['bmi','bsa'] },
+  { id: 'lichaam', icon: 'bi-person-fill', color: '#FF2D55', label: 'Lichaam & gewicht', calcs: ['bmi','bsa'] },
 ];
 
 
