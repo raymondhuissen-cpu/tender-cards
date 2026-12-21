@@ -27,103 +27,103 @@ const Router = {
    ============================================= */
 const CALCS = {
   pompstand: {
-    id: 'pompstand', icon: '💧', title: 'Pompstand',
+    id: 'pompstand', icon: 'bi-droplet-fill', color: '#005AE0', title: 'Pompstand',
     subtitle: 'Volume + tijd → ml/uur',
     category: 'infuus',
     formulaId: 'pompstand',
   },
   toedieningsduur: {
-    id: 'toedieningsduur', icon: '⏱️', title: 'Toedieningsduur',
+    id: 'toedieningsduur', icon: 'bi-hourglass-split', color: '#005AE0', title: 'Toedieningsduur',
     subtitle: 'Volume + pompstand → duur',
     category: 'infuus',
     formulaId: 'toedieningsduur',
   },
   eindtijd: {
-    id: 'eindtijd', icon: '🕐', title: 'Eindtijd infuus',
+    id: 'eindtijd', icon: 'bi-clock-fill', color: '#005AE0', title: 'Eindtijd infuus',
     subtitle: 'Start + volume + pompstand → eindtijd',
     category: 'infuus',
     formulaId: 'eindtijd',
   },
   druppelsnelheid: {
-    id: 'druppelsnelheid', icon: '🩸', title: 'Druppelsnelheid',
+    id: 'druppelsnelheid', icon: 'bi-activity', color: '#005AE0', title: 'Druppelsnelheid',
     subtitle: 'Volume + tijd + druppelfactor → druppels/min',
     category: 'infuus',
     formulaId: 'druppelsnelheid',
   },
   druppels_conversie: {
-    id: 'druppels_conversie', icon: '🔄', title: 'Druppels ↔ ml/uur',
+    id: 'druppels_conversie', icon: 'bi-arrow-left-right', color: '#005AE0', title: 'Druppels ↔ ml/uur',
     subtitle: 'Omrekenen tussen druppels/min en ml/uur',
     category: 'infuus',
     formulaId: 'druppelsnelheid',
   },
   tabletten: {
-    id: 'tabletten', icon: '💊', title: 'Tabletberekening',
+    id: 'tabletten', icon: 'bi-capsule-pill', color: '#0A84FF', title: 'Tabletberekening',
     subtitle: 'Voorgeschreven dosis ÷ tablet sterkte',
     category: 'medicatie',
     formulaId: 'tabletten',
   },
   vloeibare_med: {
-    id: 'vloeibare_med', icon: '💉', title: 'Vloeibare medicatie',
+    id: 'vloeibare_med', icon: 'bi-eyedropper-fill', color: '#0A84FF', title: 'Vloeibare medicatie',
     subtitle: 'Dosis uit suspensie of stroop berekenen',
     category: 'medicatie',
     formulaId: 'vloeibare-medicatie',
   },
   mg_per_ml: {
-    id: 'mg_per_ml', icon: '🧪', title: 'mg/ml berekening',
+    id: 'mg_per_ml', icon: 'bi-flask-fill', color: '#0A84FF', title: 'mg/ml berekening',
     subtitle: 'Volume bij gegeven concentratie in mg/ml',
     category: 'medicatie',
     formulaId: 'mg-per-ml',
   },
   mg_per_kg: {
-    id: 'mg_per_kg', icon: '⚖️', title: 'Dosering mg/kg',
+    id: 'mg_per_kg', icon: 'bi-person-fill', color: '#5856D6', title: 'Dosering mg/kg',
     subtitle: 'Gewichtsgebonden enkelvoudige dosis',
     category: 'dosering',
     formulaId: 'mg-per-kg',
   },
   mg_per_kg_dag: {
-    id: 'mg_per_kg_dag', icon: '📅', title: 'Dosering mg/kg/dag',
+    id: 'mg_per_kg_dag', icon: 'bi-calendar2-day-fill', color: '#5856D6', title: 'Dosering mg/kg/dag',
     subtitle: 'Dagdosis en dosis per toediening',
     category: 'dosering',
     formulaId: 'mg-per-kg-dag',
   },
   verdunning: {
-    id: 'verdunning', icon: '🧫', title: 'Verdunning C₁V₁=C₂V₂',
+    id: 'verdunning', icon: 'bi-beaker-fill', color: '#32ADE6', title: 'Verdunning C₁V₁=C₂V₂',
     subtitle: 'Bereken onbekende verdunningswaarde',
     category: 'verdunning',
     formulaId: 'verdunning',
   },
   eenheden: {
-    id: 'eenheden', icon: '🧮', title: 'Eenheden omrekenen',
+    id: 'eenheden', icon: 'bi-rulers', color: '#34AADC', title: 'Eenheden omrekenen',
     subtitle: 'Gewicht, volume en tijdeenheden',
     category: 'eenheden',
     formulaId: 'eenheden-gewicht',
   },
   vochtbalans: {
-    id: 'vochtbalans', icon: '📊', title: 'Vochtbalans',
+    id: 'vochtbalans', icon: 'bi-water', color: '#30B0C7', title: 'Vochtbalans',
     subtitle: 'Intake − output berekenen',
     category: 'vocht',
     formulaId: 'vochtbalans',
   },
   urineproductie: {
-    id: 'urineproductie', icon: '🫧', title: 'Urineproductie',
+    id: 'urineproductie', icon: 'bi-droplet-half', color: '#30B0C7', title: 'Urineproductie',
     subtitle: 'ml/kg/uur berekenen',
     category: 'vocht',
     formulaId: 'urineproductie',
   },
   bmi: {
-    id: 'bmi', icon: '🧍', title: 'BMI',
+    id: 'bmi', icon: 'bi-person-arms-up', color: '#007AFF', title: 'BMI',
     subtitle: 'Body Mass Index',
     category: 'lichaam',
     formulaId: 'bmi',
   },
   bsa: {
-    id: 'bsa', icon: '📐', title: 'BSA',
+    id: 'bsa', icon: 'bi-person-bounding-box', color: '#007AFF', title: 'BSA',
     subtitle: 'Lichaamsoppervlak (Mosteller)',
     category: 'lichaam',
     formulaId: 'bsa',
   },
   kalium_deficit: {
-    id: 'kalium_deficit', icon: '🧬', title: 'Kalium tekort',
+    id: 'kalium_deficit', icon: 'bi-heart-pulse-fill', color: '#5856D6', title: 'Kalium tekort',
     subtitle: 'Hypokaliëmie — benodigde KCl suppletie (mmol)',
     category: 'dosering',
     formulaId: 'kalium',
@@ -131,13 +131,13 @@ const CALCS = {
 };
 
 const CATEGORIES = [
-  { id: 'infuus', icon: '💧', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
-  { id: 'medicatie', icon: '💊', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
-  { id: 'dosering', icon: '⚖️', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag','kalium_deficit'] },
-  { id: 'verdunning', icon: '🧪', label: 'Verdunningen', calcs: ['verdunning'] },
-  { id: 'eenheden', icon: '🧮', label: 'Eenheden', calcs: ['eenheden'] },
-  { id: 'vocht', icon: '📊', label: 'Vochtbalans', calcs: ['vochtbalans','urineproductie'] },
-  { id: 'lichaam', icon: '🧍', label: 'Lichaam & gewicht', calcs: ['bmi','bsa'] },
+  { id: 'infuus', icon: 'bi-droplet-fill', color: '#005AE0', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
+  { id: 'medicatie', icon: 'bi-capsule-pill', color: '#0A84FF', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
+  { id: 'dosering', icon: 'bi-calculator-fill', color: '#5856D6', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag','kalium_deficit'] },
+  { id: 'verdunning', icon: 'bi-beaker-fill', color: '#32ADE6', label: 'Verdunningen', calcs: ['verdunning'] },
+  { id: 'eenheden', icon: 'bi-rulers', color: '#34AADC', label: 'Eenheden', calcs: ['eenheden'] },
+  { id: 'vocht', icon: 'bi-water', color: '#30B0C7', label: 'Vochtbalans', calcs: ['vochtbalans','urineproductie'] },
+  { id: 'lichaam', icon: 'bi-person-fill', color: '#007AFF', label: 'Lichaam & gewicht', calcs: ['bmi','bsa'] },
 ];
 
 
@@ -167,7 +167,7 @@ function renderHome() {
 <div class="main-content view-enter">
 
   <div class="home-header">
-    <span class="home-logo">⚕️</span>
+    <div class="home-logo-wrap"><i class="bi bi-heart-pulse-fill"></i></div>
     <div>
       <div class="home-title">Reken op de zorg</div>
       <div class="home-sub">Zeker rekenen. Veilige zorg.</div>
@@ -187,12 +187,12 @@ function renderHome() {
     <div class="quick-strip">
       ${favs.slice(0, 3).map(id => {
         const c = CALCS[id];
-        return c ? `<button class="quick-chip" onclick="Router.navigate('calc','${id}')">${c.icon} ${c.title}</button>` : '';
+        return c ? `<button class="quick-chip" onclick="Router.navigate('calc','${id}')"><i class="bi ${c.icon}"></i> ${c.title}</button>` : '';
       }).join('')}
       ${recent.slice(0, 5).map(r => {
         const c = CALCS[r.calcId];
         if (!c || favs.includes(r.calcId)) return '';
-        return `<button class="quick-chip" onclick="Router.navigate('calc','${r.calcId}')">${c.icon} ${c.title}</button>`;
+        return `<button class="quick-chip" onclick="Router.navigate('calc','${r.calcId}')"><i class="bi ${c.icon}"></i> ${c.title}</button>`;
       }).join('')}
     </div>` : ''}
 
@@ -203,12 +203,12 @@ function renderHome() {
         const c = CALCS[id];
         if (!c) return '';
         return `<button class="calc-list-item" onclick="Router.navigate('calc','${id}')">
-          <div class="item-icon">${c.icon}</div>
+          <div class="item-icon" style="background:${c.color}"><i class="bi ${c.icon}"></i></div>
           <div class="item-info">
             <div class="item-name">${c.title}</div>
             <div class="item-sub">${c.subtitle}</div>
           </div>
-          <span class="item-arrow">›</span>
+          <i class="bi bi-chevron-right item-arrow"></i>
         </button>`;
       }).join('')}
     </div>`).join('')}
@@ -216,25 +216,25 @@ function renderHome() {
     <div class="section-title">Training & Referentie</div>
     <div class="calc-list">
       <button class="calc-list-item" onclick="Router.navigate('exercises')">
-        <div class="item-icon">🧠</div>
+        <div class="item-icon" style="background:#34C759"><i class="bi bi-lightbulb-fill"></i></div>
         <div class="item-info">
           <div class="item-name">Oefeningen</div>
           <div class="item-sub">Oefen je rekenvaardigheden</div>
         </div>
-        <span class="item-arrow">›</span>
+        <i class="bi bi-chevron-right item-arrow"></i>
       </button>
       <button class="calc-list-item" onclick="Router.navigate('formulas')">
-        <div class="item-icon">📚</div>
+        <div class="item-icon" style="background:#FF9500"><i class="bi bi-book-fill"></i></div>
         <div class="item-info">
           <div class="item-name">Formules</div>
           <div class="item-sub">${Formulas.length} referentieformules</div>
         </div>
-        <span class="item-arrow">›</span>
+        <i class="bi bi-chevron-right item-arrow"></i>
       </button>
     </div>
 
     <div class="disclaimer">
-      <span class="dis-icon">🔒</span>
+      <i class="bi bi-shield-check-fill dis-icon"></i>
       <span>Voer geen patiëntgegevens in. Reken op de zorg is een rekenhulpmiddel — geen vervanging voor professionele beoordeling.</span>
     </div>
   </div>
@@ -246,8 +246,8 @@ function renderCategory(catId) {
   if (!cat) return renderHome();
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug">←</button>
-  <h1>${cat.icon} ${cat.label}</h1>
+  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1><i class="bi ${cat.icon}"></i> ${cat.label}</h1>
 </div>
 <div class="main-content view-enter">
   <div class="calc-list">
@@ -256,13 +256,13 @@ function renderCategory(catId) {
       if (!c) return '';
       const isFav = Storage.isFavorite(id);
       return `<button class="calc-list-item" onclick="Router.navigate('calc','${id}')">
-        <div class="item-icon">${c.icon}</div>
+        <div class="item-icon" style="background:${c.color}"><i class="bi ${c.icon}"></i></div>
         <div class="item-info">
           <div class="item-name">${c.title}</div>
           <div class="item-sub">${c.subtitle}</div>
         </div>
-        <button class="fav-star" onclick="event.stopPropagation(); toggleFav('${id}', this)" title="${isFav ? 'Verwijder uit favorieten' : 'Voeg toe aan favorieten'}">${isFav ? '⭐' : '☆'}</button>
-        <span class="item-arrow">›</span>
+        <button class="fav-star" onclick="event.stopPropagation(); toggleFav('${id}', this)" title="${isFav ? 'Verwijder uit favorieten' : 'Voeg toe aan favorieten'}">${isFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i>' : '<i class="bi bi-star"></i>'}</button>
+        <i class="bi bi-chevron-right item-arrow"></i>
       </button>`;
     }).join('')}
   </div>
@@ -277,12 +277,12 @@ function renderCalc(calcId) {
 
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('category','${calc.category}')" aria-label="Terug">←</button>
-  <h1>${calc.icon} ${calc.title}</h1>
-  <button class="fav-star" id="headerFavBtn" onclick="toggleFav('${calcId}', this)" title="${isFav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten'}" style="font-size:1.4rem;padding:4px;background:none;border:none;">${isFav ? '⭐' : '☆'}</button>
+  <button class="back-btn" onclick="Router.navigate('category','${calc.category}')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>${calc.title}</h1>
+  <button class="fav-star" id="headerFavBtn" onclick="toggleFav('${calcId}', this)" title="${isFav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten'}" style="font-size:1.3rem;padding:4px 8px;background:none;border:none;color:var(--clr-primary)">${isFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i>' : '<i class="bi bi-star"></i>'}</button>
 </div>
 <div class="main-content view-enter">
-  <div class="privacy-notice">🔒 Voer geen patiëntgegevens in.</div>
+  <div class="privacy-notice"><i class="bi bi-shield-check-fill"></i> Voer geen patiëntgegevens in.</div>
   ${renderCalcForm(calcId)}
 </div>`;
 }
@@ -332,7 +332,7 @@ function renderPompstandForm() {
       </div>
       <div class="field-error" id="err-time" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcPompstand()">🧮 Bereken pompstand</button>
+    <button class="calc-btn" onclick="calcPompstand()"><i class="bi bi-calculator-fill"></i> Bereken pompstand</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -356,7 +356,7 @@ function renderToedieningsduurForm() {
       </div>
       <div class="field-error" id="err-rate" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcToedieningsduur()">🧮 Bereken duur</button>
+    <button class="calc-btn" onclick="calcToedieningsduur()"><i class="bi bi-calculator-fill"></i> Bereken duur</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -385,7 +385,7 @@ function renderEindtijdForm() {
       </div>
       <div class="field-error" id="err-rate" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcEindtijd()">🧮 Bereken eindtijd</button>
+    <button class="calc-btn" onclick="calcEindtijd()"><i class="bi bi-calculator-fill"></i> Bereken eindtijd</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -422,7 +422,7 @@ function renderDruppelsnelheidForm() {
       </select>
       <div class="field-error" id="err-dropFactor" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcDruppelsnelheid()">🧮 Bereken druppelsnelheid</button>
+    <button class="calc-btn" onclick="calcDruppelsnelheid()"><i class="bi bi-calculator-fill"></i> Bereken druppelsnelheid</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -462,7 +462,7 @@ function renderDruppelsConversieForm() {
         <option value="60">60 druppels/ml (microdruppel)</option>
       </select>
     </div>
-    <button class="calc-btn" onclick="calcDruppelsConversie()">🧮 Bereken</button>
+    <button class="calc-btn" onclick="calcDruppelsConversie()"><i class="bi bi-calculator-fill"></i> Bereken</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -490,7 +490,7 @@ function renderTablettenForm() {
       </div>
       <div class="field-error" id="err-available" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcTabletten()">🧮 Bereken aantal tabletten</button>
+    <button class="calc-btn" onclick="calcTabletten()"><i class="bi bi-calculator-fill"></i> Bereken aantal tabletten</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -518,7 +518,7 @@ function renderVloeibareMedForm() {
       </div>
       <div class="field-error" id="err-stockMg" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcVloeibareMed()">🧮 Bereken ml</button>
+    <button class="calc-btn" onclick="calcVloeibareMed()"><i class="bi bi-calculator-fill"></i> Bereken ml</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -542,7 +542,7 @@ function renderMgPerMlForm() {
       </div>
       <div class="field-error" id="err-concentration" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcMgPerMl()">🧮 Bereken ml</button>
+    <button class="calc-btn" onclick="calcMgPerMl()"><i class="bi bi-calculator-fill"></i> Bereken ml</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -575,7 +575,7 @@ function renderMgPerKgForm() {
         <span class="unit-label">mg</span>
       </div>
     </div>
-    <button class="calc-btn" onclick="calcMgPerKg()">🧮 Bereken dosis</button>
+    <button class="calc-btn" onclick="calcMgPerKg()"><i class="bi bi-calculator-fill"></i> Bereken dosis</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -609,7 +609,7 @@ function renderMgPerKgDagForm() {
         <option value="6">6× per dag</option>
       </select>
     </div>
-    <button class="calc-btn" onclick="calcMgPerKgDag()">🧮 Bereken dagdosis en per gift</button>
+    <button class="calc-btn" onclick="calcMgPerKgDag()"><i class="bi bi-calculator-fill"></i> Bereken dagdosis en per gift</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -650,7 +650,7 @@ function renderVerdunningForm() {
       </div>
       <div class="field-error" id="err-general" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcVerdunning()">🧮 Bereken</button>
+    <button class="calc-btn" onclick="calcVerdunning()"><i class="bi bi-calculator-fill"></i> Bereken</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -737,7 +737,7 @@ function renderEenhedenForm() {
         </select>
       </div>
     </div>
-    <button class="calc-btn" onclick="calcEenheden()">🧮 Bereken</button>
+    <button class="calc-btn" onclick="calcEenheden()"><i class="bi bi-calculator-fill"></i> Bereken</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -767,7 +767,7 @@ function renderVochtbalansForm() {
         ${fields(output, 'out', 'error')}
       </div>
     </div>
-    <button class="calc-btn" style="margin-top:16px" onclick="calcVochtbalans()">🧮 Bereken balans</button>
+    <button class="calc-btn" style="margin-top:16px" onclick="calcVochtbalans()"><i class="bi bi-calculator-fill"></i> Bereken balans</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -799,7 +799,7 @@ function renderUrineproductieForm() {
       </div>
       <div class="field-error" id="err-time" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcUrineproductie()">🧮 Bereken</button>
+    <button class="calc-btn" onclick="calcUrineproductie()"><i class="bi bi-calculator-fill"></i> Bereken</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -823,7 +823,7 @@ function renderBmiForm() {
       </div>
       <div class="field-error" id="err-height" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcBmi()">🧮 Bereken BMI</button>
+    <button class="calc-btn" onclick="calcBmi()"><i class="bi bi-calculator-fill"></i> Bereken BMI</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -847,7 +847,7 @@ function renderBsaForm() {
       </div>
       <div class="field-error" id="err-height" hidden></div>
     </div>
-    <button class="calc-btn" onclick="calcBsa()">🧮 Bereken BSA</button>
+    <button class="calc-btn" onclick="calcBsa()"><i class="bi bi-calculator-fill"></i> Bereken BSA</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -885,7 +885,7 @@ function renderKaliumDeficitForm() {
       <span class="alert-icon">⚠️</span>
       <span>Kalium-suppletie altijd onder medische supervisie. Nooit onverdund KCl IV toedienen.</span>
     </div>
-    <button class="calc-btn" onclick="calcKaliumDeficit()">🧮 Bereken kalium tekort</button>
+    <button class="calc-btn" onclick="calcKaliumDeficit()"><i class="bi bi-calculator-fill"></i> Bereken kalium tekort</button>
     <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
     <div id="result" class="result-section" hidden></div>
   </div>`;
@@ -961,22 +961,22 @@ function renderResult(result, calcId) {
 
     <div class="result-actions">
       <button class="result-action-btn ${State.stepsVisible ? 'active' : ''}" id="stepsBtn" onclick="toggleSteps()">
-        📋 Laat mij zien hoe
+        <i class="bi bi-list-ol"></i> Stappen
       </button>
       ${result.verify ? `<button class="result-action-btn ${State.verifyVisible ? 'active' : ''}" id="verifyBtn" onclick="toggleVerify()">
-        🔍 Controleer
+        <i class="bi bi-shield-check"></i> Controleer
       </button>` : '<div></div>'}
       <button class="result-action-btn ${isFav ? 'fav-active' : ''}" id="favBtn" onclick="toggleFavResult('${calcId}', this)">
-        ${isFav ? '⭐ Favoriet' : '☆ Favoriet'}
+        ${isFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i> Favoriet' : '<i class="bi bi-star"></i> Favoriet'}
       </button>
       <button class="result-action-btn" onclick="Router.navigate('exercises')">
-        🧠 Oefen
+        <i class="bi bi-lightbulb"></i> Oefen
       </button>
     </div>
 
     <div id="stepsPanel" ${State.stepsVisible ? '' : 'hidden'}>
       <div class="steps-panel">
-        <h3>📋 Hoe is dit berekend?</h3>
+        <h3><i class="bi bi-list-ol"></i> Hoe is dit berekend?</h3>
         ${(result.steps || []).map((s, i) => `
           <div class="step-item">
             <div class="step-num">${i+1}</div>
@@ -1077,20 +1077,23 @@ function toggleVerify() {
 
 function toggleFav(id, btn) {
   const nowFav = Storage.toggleFavorite(id);
-  if (btn) btn.textContent = nowFav ? '⭐' : '☆';
+  const starHtml = nowFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i>' : '<i class="bi bi-star"></i>';
+  if (btn) btn.innerHTML = starHtml;
   document.querySelectorAll('.fav-star, #headerFavBtn, #favBtn').forEach(b => {
     if (b !== btn && b.getAttribute('onclick')?.includes(`'${id}'`)) {
-      b.textContent = nowFav ? '⭐' : '☆';
+      b.innerHTML = starHtml;
     }
   });
 }
 
 function toggleFavResult(calcId, btn) {
   const nowFav = Storage.toggleFavorite(calcId);
-  btn.textContent = nowFav ? '⭐ Favoriet' : '☆ Favoriet';
+  btn.innerHTML = nowFav
+    ? '<i class="bi bi-star-fill" style="color:#FFB800"></i> Favoriet'
+    : '<i class="bi bi-star"></i> Favoriet';
   btn.classList.toggle('fav-active', nowFav);
   const headerBtn = document.getElementById('headerFavBtn');
-  if (headerBtn) headerBtn.textContent = nowFav ? '⭐' : '☆';
+  if (headerBtn) headerBtn.innerHTML = nowFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i>' : '<i class="bi bi-star"></i>';
 }
 
 function switchTab(name) {
@@ -1353,8 +1356,8 @@ function renderExercises() {
 function renderExerciseStart() {
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug">←</button>
-  <h1>🧠 Oefenen</h1>
+  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>Oefenen</h1>
 </div>
 <div class="main-content view-enter">
   <div class="exercise-start">
@@ -1373,7 +1376,7 @@ function renderExerciseStart() {
         ${lvl.label}
       </button>`).join('')}
     </div>
-    <button class="calc-btn" onclick="startExercise()">▶ Start oefensessie</button>
+    <button class="calc-btn" onclick="startExercise()"><i class="bi bi-play-fill"></i> Start oefensessie</button>
     ${renderProgressSummary()}
   </div>
 </div>`;
@@ -1425,8 +1428,8 @@ function renderExerciseQuestion() {
 
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="State.exerciseSession=null;Router.navigate('exercises')" aria-label="Stop">✕</button>
-  <h1>🧠 Oefenen</h1>
+  <button class="back-btn" onclick="State.exerciseSession=null;Router.navigate('exercises')" aria-label="Stop"><i class="bi bi-x-lg"></i></button>
+  <h1>Oefenen</h1>
 </div>
 <div class="main-content view-enter">
   <div class="exercise-card">
@@ -1445,7 +1448,7 @@ function renderExerciseQuestion() {
   </div>
   ${s.answered ? `
   <div class="exercise-nav">
-    <button class="next-btn" onclick="nextExercise()">Volgende vraag ›</button>
+    <button class="next-btn" onclick="nextExercise()">Volgende vraag <i class="bi bi-arrow-right"></i></button>
   </div>` : ''}
 </div>`;
 }
@@ -1511,8 +1514,8 @@ function renderExerciseScore() {
   const pct = s.totalAnswered > 0 ? Math.round((s.totalCorrect / s.totalAnswered) * 100) : 0;
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="State.exerciseSession=null;Router.navigate('exercises')" aria-label="Terug">←</button>
-  <h1>🧠 Resultaat</h1>
+  <button class="back-btn" onclick="State.exerciseSession=null;Router.navigate('exercises')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>Resultaat</h1>
 </div>
 <div class="main-content view-enter">
   <div class="score-card">
@@ -1521,7 +1524,7 @@ function renderExerciseScore() {
     <div class="score-pct">${pct}%</div>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:24px">
-    <button class="calc-btn" onclick="startExercise()" style="margin:0">↺ Opnieuw oefenen</button>
+    <button class="calc-btn" onclick="startExercise()" style="margin:0"><i class="bi bi-arrow-clockwise"></i> Opnieuw oefenen</button>
     <button class="reset-btn" onclick="State.exerciseSession=null;Router.navigate('exercises')" style="margin:0">← Terug</button>
   </div>
   ${renderProgressSummary()}
@@ -1535,8 +1538,8 @@ function renderExerciseScore() {
 function renderFormulasView() {
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug">←</button>
-  <h1>📚 Formules</h1>
+  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>Formules</h1>
 </div>
 <div class="main-content view-enter">
   <div class="search-bar" style="margin-top:16px">
@@ -1606,25 +1609,25 @@ function renderFavorites() {
   const favs = Storage.getFavorites();
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug">←</button>
-  <h1>⭐ Favorieten</h1>
+  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>Favorieten</h1>
 </div>
 <div class="main-content view-enter">
   ${favs.length === 0 ? `
   <div class="search-empty" style="margin-top:48px">
-    <div class="search-empty-icon">☆</div>
+    <div class="search-empty-icon"><i class="bi bi-star" style="font-size:2.5rem"></i></div>
     <p>Nog geen favorieten.</p>
-    <p class="text-muted">Tik op ☆ bij een berekening om die hier op te slaan.</p>
+    <p class="text-muted">Tik op <i class="bi bi-star"></i> bij een berekening om die hier op te slaan.</p>
   </div>` : `
   <div class="calc-list" style="margin-top:16px">
     ${favs.map(id => {
       const c = CALCS[id];
       if (!c) return '';
       return `<button class="calc-list-item" onclick="Router.navigate('calc','${id}')">
-        <div class="item-icon">${c.icon}</div>
+        <div class="item-icon" style="background:${c.color}"><i class="bi ${c.icon}"></i></div>
         <div class="item-info"><div class="item-name">${c.title}</div><div class="item-sub">${c.subtitle}</div></div>
-        <button class="fav-star" onclick="event.stopPropagation();Storage.removeFavorite('${id}');Router.navigate('favorites')" title="Verwijder">⭐</button>
-        <span class="item-arrow">›</span>
+        <button class="fav-star" onclick="event.stopPropagation();Storage.removeFavorite('${id}');Router.navigate('favorites')" title="Verwijder"><i class="bi bi-star-fill" style="color:#FFB800"></i></button>
+        <i class="bi bi-chevron-right item-arrow"></i>
       </button>`;
     }).join('')}
   </div>`}
@@ -1640,7 +1643,7 @@ function renderProfile() {
   const p = Storage.getProgress();
   return `
 <div class="page-header">
-  <h1>⚙️ Instellingen</h1>
+  <h1>Instellingen</h1>
 </div>
 <div class="main-content view-enter">
   <div class="section-title">Weergave</div>
@@ -1731,16 +1734,16 @@ function performSearch(query) {
       ${matches.length ? `<div class="section-title">Berekeningen</div>
       <div class="calc-list">${matches.map(c => `
         <button class="calc-list-item" onclick="Router.navigate('calc','${c.id}');State.searchQuery='';document.getElementById('searchInput').value=''">
-          <div class="item-icon">${c.icon}</div>
+          <div class="item-icon" style="background:${c.color}"><i class="bi ${c.icon}"></i></div>
           <div class="item-info"><div class="item-name">${c.title}</div><div class="item-sub">${c.subtitle}</div></div>
-          <span class="item-arrow">›</span>
+          <i class="bi bi-chevron-right item-arrow"></i>
         </button>`).join('')}</div>` : ''}
       ${formulaMatches.length ? `<div class="section-title">Formules</div>
       <div class="calc-list">${formulaMatches.map(f => `
         <button class="calc-list-item" onclick="Router.navigate('formulas')">
-          <div class="item-icon">${f.icon}</div>
+          <div class="item-icon" style="background:#FF9500"><i class="bi bi-book-fill"></i></div>
           <div class="item-info"><div class="item-name">${f.name}</div><div class="item-sub">${f.uitleg.slice(0,60)}...</div></div>
-          <span class="item-arrow">›</span>
+          <i class="bi bi-chevron-right item-arrow"></i>
         </button>`).join('')}</div>` : ''}`;
   }
 }
