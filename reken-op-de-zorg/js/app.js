@@ -141,6 +141,151 @@ const CATEGORIES = [
 ];
 
 /* =============================================
+   FK MEDICIJNENLIJST
+   ============================================= */
+const FK_MEDICATIONS = [
+  {name:'Acenocoumarol', slug:'acenocoumarol'},
+  {name:'Allopurinol', slug:'allopurinol'},
+  {name:'Amlodipine', slug:'amlodipine'},
+  {name:'Amoxicilline', slug:'amoxicilline'},
+  {name:'Amoxicilline/clavulaanzuur', slug:'amoxicilline-clavulaanzuur'},
+  {name:'Ampicilline', slug:'ampicilline'},
+  {name:'Amitriptyline', slug:'amitriptyline'},
+  {name:'Apixaban', slug:'apixaban'},
+  {name:'Atenolol', slug:'atenolol'},
+  {name:'Atorvastatine', slug:'atorvastatine'},
+  {name:'Azathioprine', slug:'azathioprine'},
+  {name:'Azithromycine', slug:'azithromycine'},
+  {name:'Beclomethason', slug:'beclomethason'},
+  {name:'Bisoprolol', slug:'bisoprolol'},
+  {name:'Budesonide', slug:'budesonide'},
+  {name:'Calciumgluconaat', slug:'calciumgluconaat'},
+  {name:'Carbamazepine', slug:'carbamazepine'},
+  {name:'Cefazoline', slug:'cefazoline'},
+  {name:'Ceftriaxon', slug:'ceftriaxon'},
+  {name:'Cefuroxim', slug:'cefuroxim'},
+  {name:'Ciprofloxacine', slug:'ciprofloxacine'},
+  {name:'Citalopram', slug:'citalopram'},
+  {name:'Clarithromycine', slug:'clarithromycine'},
+  {name:'Clindamycine', slug:'clindamycine'},
+  {name:'Colchicine', slug:'colchicine'},
+  {name:'Colecalciferol', slug:'colecalciferol'},
+  {name:'Cotrimoxazol', slug:'cotrimoxazol'},
+  {name:'Dabigatran', slug:'dabigatran'},
+  {name:'Dapagliflozine', slug:'dapagliflozine'},
+  {name:'Dexamethason', slug:'dexamethason'},
+  {name:'Diazepam', slug:'diazepam'},
+  {name:'Diclofenac', slug:'diclofenac'},
+  {name:'Digoxine', slug:'digoxine'},
+  {name:'Diltiazem', slug:'diltiazem'},
+  {name:'Domperidon', slug:'domperidon'},
+  {name:'Donepezil', slug:'donepezil'},
+  {name:'Doxycycline', slug:'doxycycline'},
+  {name:'Duloxetine', slug:'duloxetine'},
+  {name:'Edoxaban', slug:'edoxaban'},
+  {name:'Empagliflozine', slug:'empagliflozine'},
+  {name:'Enalapril', slug:'enalapril'},
+  {name:'Enoxaparine', slug:'enoxaparine'},
+  {name:'Erythromycine', slug:'erythromycine'},
+  {name:'Escitalopram', slug:'escitalopram'},
+  {name:'Esomeprazol', slug:'esomeprazol'},
+  {name:'Fentanyl', slug:'fentanyl'},
+  {name:'Fenytoïne', slug:'fenytoïne'},
+  {name:'Flucloxacilline', slug:'flucloxacilline'},
+  {name:'Fluoxetine', slug:'fluoxetine'},
+  {name:'Fluticasonpropionaat', slug:'fluticasonpropionaat'},
+  {name:'Foliumzuur', slug:'foliumzuur'},
+  {name:'Fondaparinux', slug:'fondaparinux'},
+  {name:'Formoterol', slug:'formoterol'},
+  {name:'Furosemide', slug:'furosemide'},
+  {name:'Gentamicine', slug:'gentamicine'},
+  {name:'Glimepiride', slug:'glimepiride'},
+  {name:'Glyceryltrinitraat', slug:'glyceryltrinitraat'},
+  {name:'Haloperidol', slug:'haloperidol'},
+  {name:'Heparine', slug:'heparine'},
+  {name:'Hydrocortison', slug:'hydrocortison'},
+  {name:'Hydrochloorthiazide', slug:'hydrochloorthiazide'},
+  {name:'Hydroxocobalamine', slug:'hydroxocobalamine'},
+  {name:'Ibuprofen', slug:'ibuprofen'},
+  {name:'Insuline aspart', slug:'insuline-aspart'},
+  {name:'Insuline detemir', slug:'insuline-detemir'},
+  {name:'Insuline glargine', slug:'insuline-glargine'},
+  {name:'Insuline lispro', slug:'insuline-lispro'},
+  {name:'Ipratropium', slug:'ipratropium'},
+  {name:'Isosorbidedinitraat', slug:'isosorbidedinitraat'},
+  {name:'Isosorbidemononitraat', slug:'isosorbidemononitraat'},
+  {name:'Kaliumchloride', slug:'kaliumchloride'},
+  {name:'Ketamine', slug:'ketamine'},
+  {name:'Lactulose', slug:'lactulose'},
+  {name:'Lamotrigine', slug:'lamotrigine'},
+  {name:'Lansoprazol', slug:'lansoprazol'},
+  {name:'Levetiracetam', slug:'levetiracetam'},
+  {name:'Levofloxacine', slug:'levofloxacine'},
+  {name:'Levothyroxine', slug:'levothyroxine'},
+  {name:'Lisinopril', slug:'lisinopril'},
+  {name:'Lithium', slug:'lithium'},
+  {name:'Loperamide', slug:'loperamide'},
+  {name:'Lorazepam', slug:'lorazepam'},
+  {name:'Losartan', slug:'losartan'},
+  {name:'Macrogol', slug:'macrogol'},
+  {name:'Magnesiumsulfaat', slug:'magnesiumsulfaat'},
+  {name:'Meropenem', slug:'meropenem'},
+  {name:'Mesalazine', slug:'mesalazine'},
+  {name:'Metformine', slug:'metformine'},
+  {name:'Metoclopramide', slug:'metoclopramide'},
+  {name:'Metoprolol', slug:'metoprolol'},
+  {name:'Metotrexaat', slug:'metotrexaat'},
+  {name:'Metronidazol', slug:'metronidazol'},
+  {name:'Methylprednisolon', slug:'methylprednisolon'},
+  {name:'Midazolam', slug:'midazolam'},
+  {name:'Mirtazapine', slug:'mirtazapine'},
+  {name:'Montelukast', slug:'montelukast'},
+  {name:'Morfine', slug:'morfine'},
+  {name:'Nadroparine', slug:'nadroparine'},
+  {name:'Naproxen', slug:'naproxen'},
+  {name:'Natriumchloride', slug:'natriumchloride'},
+  {name:'Nitrofurantoine', slug:'nitrofurantoine'},
+  {name:'Olanzapine', slug:'olanzapine'},
+  {name:'Omeprazol', slug:'omeprazol'},
+  {name:'Ondansetron', slug:'ondansetron'},
+  {name:'Oxazepam', slug:'oxazepam'},
+  {name:'Oxycodon', slug:'oxycodon'},
+  {name:'Pantoprazol', slug:'pantoprazol'},
+  {name:'Paracetamol', slug:'paracetamol'},
+  {name:'Paroxetine', slug:'paroxetine'},
+  {name:'Piperacilline/tazobactam', slug:'piperacilline-tazobactam'},
+  {name:'Prednisolon', slug:'prednisolon'},
+  {name:'Prednison', slug:'prednison'},
+  {name:'Quetiapine', slug:'quetiapine'},
+  {name:'Ramipril', slug:'ramipril'},
+  {name:'Risperidon', slug:'risperidon'},
+  {name:'Rivaroxaban', slug:'rivaroxaban'},
+  {name:'Rivastigmine', slug:'rivastigmine'},
+  {name:'Rosuvastatine', slug:'rosuvastatine'},
+  {name:'Salbutamol', slug:'salbutamol'},
+  {name:'Salmeterol', slug:'salmeterol'},
+  {name:'Sertraline', slug:'sertraline'},
+  {name:'Simvastatine', slug:'simvastatine'},
+  {name:'Sitagliptine', slug:'sitagliptine'},
+  {name:'Spironolacton', slug:'spironolacton'},
+  {name:'Temazepam', slug:'temazepam'},
+  {name:'Terbutaline', slug:'terbutaline'},
+  {name:'Theofylline', slug:'theofylline'},
+  {name:'Tinzaparine', slug:'tinzaparine'},
+  {name:'Tiotropium', slug:'tiotropium'},
+  {name:'Tobramycine', slug:'tobramycine'},
+  {name:'Torasemide', slug:'torasemide'},
+  {name:'Tramadol', slug:'tramadol'},
+  {name:'Trimethoprim', slug:'trimethoprim'},
+  {name:'Valproaat', slug:'valproaat'},
+  {name:'Valsartan', slug:'valsartan'},
+  {name:'Vancomycine', slug:'vancomycine'},
+  {name:'Venlafaxine', slug:'venlafaxine'},
+  {name:'Verapamil', slug:'verapamil'},
+  {name:'Zolpidem', slug:'zolpidem'},
+];
+
+/* =============================================
    STATE
    ============================================= */
 const State = {
@@ -211,9 +356,17 @@ function renderHome() {
 
     <div class="section-title">🔍 Farmacotherapeutisch Kompas</div>
     <div style="margin-bottom:20px">
-      <div style="display:flex;gap:8px">
-        <input type="text" id="fkInput" class="form-input" placeholder="Zoek een medicijn in FK..." autocomplete="off" style="font-size:0.9375rem;flex:1" onkeydown="if(event.key==='Enter')openFK()">
-        <button onclick="openFK()" style="padding:0 18px;background:linear-gradient(180deg,#F0A818,#D49020);color:white;border:none;border-radius:var(--radius-md);font-weight:800;font-size:0.875rem;flex-shrink:0;cursor:pointer;box-shadow:0 2px 8px rgba(212,144,32,0.3)">FK →</button>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div style="position:relative;flex:1">
+          <input type="text" id="fkInput" class="form-input" placeholder="Zoek een medicijn in FK..." autocomplete="off"
+            style="font-size:0.9375rem;width:100%;box-sizing:border-box"
+            oninput="showFKSuggestions(this.value)"
+            onkeydown="handleFKKey(event)"
+            onblur="setTimeout(()=>{const d=document.getElementById('fkDropdown');if(d)d.style.display='none'},200)">
+          <div id="fkDropdown" style="display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-md);box-shadow:0 4px 20px rgba(0,0,0,0.15);z-index:200;max-height:220px;overflow-y:auto"></div>
+        </div>
+        <a id="fkLink" href="https://www.farmacotherapeutischkompas.nl/" target="_blank" rel="noopener"
+          style="padding:0 18px;height:44px;background:linear-gradient(180deg,#F0A818,#D49020);color:white;border-radius:var(--radius-md);font-weight:800;font-size:0.875rem;flex-shrink:0;cursor:pointer;box-shadow:0 2px 8px rgba(212,144,32,0.3);display:flex;align-items:center;text-decoration:none">FK →</a>
       </div>
       <p style="font-size:0.75rem;color:var(--clr-text-muted);margin-top:5px;margin-bottom:0">Opent Farmacotherapeutisch Kompas in je browser</p>
     </div>
@@ -1337,10 +1490,41 @@ function calcKaliumDeficit() {
   Storage.addRecent({ calcId: 'kalium_deficit', summary: `K⁺ ${actualK} mmol/L, ${weightKg} kg → tekort ${result.roundedResult} mmol` });
 }
 
-function openFK() {
-  const q = (document.getElementById('fkInput')?.value || '').trim();
-  const url = 'https://www.farmacotherapeutischkompas.nl/bladeren/preparaatteksten' + (q ? '?searchterm=' + encodeURIComponent(q) : '');
-  window.open(url, '_blank');
+function showFKSuggestions(val) {
+  const dropdown = document.getElementById('fkDropdown');
+  const link = document.getElementById('fkLink');
+  if (!dropdown || !link) return;
+  const q = val.trim();
+  link.href = q
+    ? 'https://www.farmacotherapeutischkompas.nl/bladeren/preparaatteksten?searchterm=' + encodeURIComponent(q)
+    : 'https://www.farmacotherapeutischkompas.nl/';
+  if (q.length < 2) { dropdown.style.display = 'none'; return; }
+  const lq = q.toLowerCase();
+  const hits = FK_MEDICATIONS.filter(m => m.name.toLowerCase().includes(lq)).slice(0, 8);
+  if (!hits.length) { dropdown.style.display = 'none'; return; }
+  dropdown.innerHTML = hits.map(m =>
+    `<div onmousedown="selectFK('${m.name.replace(/'/g, "\\'")}','${m.slug}')"
+      style="padding:10px 14px;cursor:pointer;font-size:0.875rem;border-bottom:1px solid var(--clr-border);color:var(--clr-text)"
+      onmouseover="this.style.background='var(--clr-bg)'" onmouseout="this.style.background=''"
+    >${m.name}</div>`
+  ).join('');
+  dropdown.style.display = 'block';
+}
+
+function selectFK(name, slug) {
+  const inp = document.getElementById('fkInput');
+  const link = document.getElementById('fkLink');
+  const drop = document.getElementById('fkDropdown');
+  if (inp) inp.value = name;
+  if (link) link.href = 'https://www.farmacotherapeutischkompas.nl/bladeren/preparaatteksten/' + slug;
+  if (drop) drop.style.display = 'none';
+}
+
+function handleFKKey(e) {
+  if (e.key === 'Escape') {
+    const d = document.getElementById('fkDropdown');
+    if (d) d.style.display = 'none';
+  }
 }
 
 /* =============================================
