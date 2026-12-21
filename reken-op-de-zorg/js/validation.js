@@ -156,6 +156,18 @@ const Validation = {
     return errors;
   },
 
+  validateKaliumDeficit({ actualK, targetK, weightKg }) {
+    const errors = {};
+    const v1 = this.parseNL(actualK);
+    if (isNaN(v1)) errors.actualK = 'Vul de gemeten kaliumwaarde in.';
+    else if (v1 < 0 || v1 > 10) errors.actualK = 'Voer een realistische kaliumwaarde in (0–10 mmol/L).';
+    const v2 = this.parseNL(targetK);
+    if (isNaN(v2) || v2 <= 0) errors.targetK = 'Vul een geldige streefwaarde in.';
+    const e3 = this.positive(weightKg, 'het gewicht');
+    if (e3) errors.weightKg = e3;
+    return errors;
+  },
+
   hasErrors(errors) {
     return Object.keys(errors).length > 0;
   },

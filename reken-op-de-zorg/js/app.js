@@ -122,12 +122,18 @@ const CALCS = {
     category: 'lichaam',
     formulaId: 'bsa',
   },
+  kalium_deficit: {
+    id: 'kalium_deficit', icon: '🧬', title: 'Kalium tekort',
+    subtitle: 'Hypokaliëmie — benodigde KCl suppletie (mmol)',
+    category: 'dosering',
+    formulaId: 'kalium',
+  },
 };
 
 const CATEGORIES = [
   { id: 'infuus', icon: '💧', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
   { id: 'medicatie', icon: '💊', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
-  { id: 'dosering', icon: '⚖️', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag'] },
+  { id: 'dosering', icon: '⚖️', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag','kalium_deficit'] },
   { id: 'verdunning', icon: '🧪', label: 'Verdunningen', calcs: ['verdunning'] },
   { id: 'eenheden', icon: '🧮', label: 'Eenheden', calcs: ['eenheden'] },
   { id: 'vocht', icon: '📊', label: 'Vochtbalans', calcs: ['vochtbalans','urineproductie'] },
@@ -201,6 +207,15 @@ function renderHome() {
         <span class="cat-label">Formules</span>
         <span class="cat-count">${Formulas.length} formules</span>
       </button>
+    </div>
+
+    <div class="section-title">🔍 Farmacotherapeutisch Kompas</div>
+    <div style="margin-bottom:20px">
+      <div style="display:flex;gap:8px">
+        <input type="text" id="fkInput" class="form-input" placeholder="Zoek een medicijn in FK..." autocomplete="off" style="font-size:0.9375rem;flex:1" onkeydown="if(event.key==='Enter')openFK()">
+        <button onclick="openFK()" style="padding:0 18px;background:linear-gradient(180deg,#F0A818,#D49020);color:white;border:none;border-radius:var(--radius-md);font-weight:800;font-size:0.875rem;flex-shrink:0;cursor:pointer;box-shadow:0 2px 8px rgba(212,144,32,0.3)">FK →</button>
+      </div>
+      <p style="font-size:0.75rem;color:var(--clr-text-muted);margin-top:5px;margin-bottom:0">Opent Farmacotherapeutisch Kompas in je browser</p>
     </div>
 
     ${recent.length > 0 ? `
@@ -292,6 +307,7 @@ function renderCalcForm(calcId) {
     urineproductie: renderUrineproductieForm,
     bmi: renderBmiForm,
     bsa: renderBsaForm,
+    kalium_deficit: renderKaliumDeficitForm,
   };
   return (forms[calcId] || (() => '<p>Berekening niet gevonden.</p>'))();
 }
@@ -839,6 +855,44 @@ function renderBsaForm() {
   </div>`;
 }
 
+function renderKaliumDeficitForm() {
+  return `<div class="calc-form" id="calcForm">
+    <div class="form-group">
+      <label class="form-label">Gemeten kalium</label>
+      <span class="form-sublabel">Normaalwaarde: 3,5–5,0 mmol/L</span>
+      <div class="form-input-row">
+        <input class="form-input" type="number" id="actualK" placeholder="bijv. 3.1" min="0" max="10" step="0.1">
+        <span class="unit-label">mmol/L</span>
+      </div>
+      <div class="field-error" id="err-actualK" hidden></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Streefwaarde</label>
+      <span class="form-sublabel">Gebruikelijk: 4,0 mmol/L</span>
+      <div class="form-input-row">
+        <input class="form-input" type="number" id="targetK" placeholder="4.0" value="4.0" min="3" max="6" step="0.1">
+        <span class="unit-label">mmol/L</span>
+      </div>
+      <div class="field-error" id="err-targetK" hidden></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Gewicht patiënt</label>
+      <div class="form-input-row">
+        <input class="form-input" type="number" id="weightKg" placeholder="bijv. 70" min="0" step="any">
+        <span class="unit-label">kg</span>
+      </div>
+      <div class="field-error" id="err-weightKg" hidden></div>
+    </div>
+    <div class="alert alert-warning" style="margin-bottom:12px">
+      <span class="alert-icon">⚠️</span>
+      <span>Kalium-suppletie altijd onder medische supervisie. Nooit onverdund KCl IV toedienen.</span>
+    </div>
+    <button class="calc-btn" onclick="calcKaliumDeficit()">🧮 Bereken kalium tekort</button>
+    <button class="reset-btn" onclick="resetForm()">↺ Wissen</button>
+    <div id="result" class="result-section" hidden></div>
+  </div>`;
+}
+
 /* =============================================
    RESULT RENDERER
    ============================================= */
@@ -1270,6 +1324,23 @@ function calcBsa() {
   const result = Calculations.calculateBSA({ weightKg: weight, heightCm: height });
   showResultHtml(renderResult(result, 'bsa'));
   Storage.addRecent({ calcId: 'bsa', summary: `${weight} kg / ${height} cm = ${result.roundedResult} m²` });
+}
+
+function calcKaliumDeficit() {
+  const actualK = getVal('actualK');
+  const targetK = getVal('targetK') || 4.0;
+  const weightKg = getVal('weightKg');
+  const errors = Validation.validateKaliumDeficit({ actualK, targetK, weightKg });
+  if (Validation.hasErrors(errors)) { showErrors(errors); return; }
+  const result = Calculations.calculateKaliumDeficit({ actualK, targetK, weightKg });
+  showResultHtml(renderResult(result, 'kalium_deficit'));
+  Storage.addRecent({ calcId: 'kalium_deficit', summary: `K⁺ ${actualK} mmol/L, ${weightKg} kg → tekort ${result.roundedResult} mmol` });
+}
+
+function openFK() {
+  const q = (document.getElementById('fkInput')?.value || '').trim();
+  const url = 'https://www.farmacotherapeutischkompas.nl/bladeren/preparaatteksten' + (q ? '?searchterm=' + encodeURIComponent(q) : '');
+  window.open(url, '_blank');
 }
 
 /* =============================================

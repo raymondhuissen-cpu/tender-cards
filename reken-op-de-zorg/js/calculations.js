@@ -534,6 +534,42 @@ const Calculations = {
     };
   },
 
+  // Kalium deficit
+  calculateKaliumDeficit({ actualK, targetK = 4.0, weightKg }) {
+    const deficit = this._round((targetK - actualK) * 0.3 * weightKg, 1);
+    const warnings = [];
+    if (actualK >= 3.5) {
+      warnings.push('ℹ️ Kalium valt binnen de normaalwaarden (3,5–5,0 mmol/L). Overleg met de arts of suppletie nodig is.');
+    }
+    if (actualK <= 2.5) {
+      warnings.push('🚨 Ernstige hypokaliëmie (≤2,5 mmol/L). Urgente behandeling vereist — raadpleeg direct de arts.');
+    }
+    if (deficit <= 0) {
+      warnings.push('⚠️ Berekend tekort is nul of negatief — geen KCl-suppletie nodig. Controleer de ingevoerde waarden.');
+    } else {
+      warnings.push('⚠️ Max. infusiesnelheid: 20 mmol/uur perifeer, 40 mmol/uur centraal (met cardiale monitoring). Nooit onverdund KCl IV toedienen.');
+    }
+    return {
+      type: 'kalium-deficit',
+      inputs: { actualK, targetK, weightKg },
+      formula: 'Tekort (mmol) = (streef − gemeten) × 0,3 × gewicht (kg)',
+      steps: [
+        { label: 'Gemeten kalium', value: `${actualK} mmol/L` },
+        { label: 'Streefwaarde', value: `${targetK} mmol/L` },
+        { label: 'Gewicht patiënt', value: `${weightKg} kg` },
+        { label: 'Verschil', value: `${targetK} − ${actualK} = ${this._round(targetK - actualK, 2)} mmol/L` },
+        { label: 'Formule', value: `${this._round(targetK - actualK, 2)} × 0,3 × ${weightKg}` },
+        { label: 'Kalium tekort', value: `${deficit > 0 ? deficit : 0} mmol` },
+      ],
+      exactResult: (targetK - actualK) * 0.3 * weightKg,
+      roundedResult: Math.max(0, deficit),
+      displayResult: `${Math.max(0, deficit)}`,
+      unit: 'mmol',
+      isRounded: false,
+      warnings,
+    };
+  },
+
   // Max dosis controle
   checkMaxDose({ calculatedDose, maxDose, unit = 'mg' }) {
     const exceeded = calculatedDose > maxDose;
