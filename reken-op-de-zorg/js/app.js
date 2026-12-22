@@ -210,7 +210,7 @@ function renderHome() {
         const c = CALCS[id];
         return c ? `<button class="quick-chip" onclick="Router.navigate('calc','${id}')"><i class="bi ${c.icon}"></i> ${c.title}</button>` : '';
       }).join('')}
-      ${recent.slice(0, 5).map(r => {
+      ${[...new Map(recent.map(r => [r.calcId, r])).values()].slice(0, 5).map(r => {
         const c = CALCS[r.calcId];
         if (!c || favs.includes(r.calcId)) return '';
         return `<button class="quick-chip" onclick="Router.navigate('calc','${r.calcId}')"><i class="bi ${c.icon}"></i> ${c.title}</button>`;
