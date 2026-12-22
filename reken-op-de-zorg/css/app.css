@@ -440,6 +440,49 @@ a { color: var(--clr-primary); text-decoration: none; }
 .calc-list-item .item-sub { display: none; }
 .calc-list-item .item-arrow { display: none; }
 
+/* List view variant for favorites */
+.calc-list.list-view {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.calc-list.list-view .calc-list-item {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  padding: 12px 14px;
+  gap: 12px;
+}
+.calc-list.list-view .calc-list-item .item-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+.calc-list.list-view .calc-list-item .item-info {
+  flex: 1;
+  min-width: 0;
+}
+.calc-list.list-view .calc-list-item .item-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--clr-text-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calc-list.list-view .calc-list-item .item-arrow {
+  display: block;
+  color: var(--clr-text-muted);
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+.calc-list.list-view .calc-list-item .fav-star {
+  position: static;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
 .calc-list-item .fav-star {
   position: absolute;
   top: 6px; right: 6px;

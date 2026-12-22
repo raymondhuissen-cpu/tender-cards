@@ -215,9 +215,9 @@ const Exercises = {
   ],
 
   levels: [
-    { id: 1, label: 'Basis', kleur: '#10B981' },
-    { id: 2, label: 'Gemiddeld', kleur: '#F59E0B' },
-    { id: 3, label: 'Gevorderd', kleur: '#EF4444' },
-    { id: 4, label: 'HBO-Verpleegkunde', kleur: '#8B5CF6' },
+    { id: 1, label: 'MBO Basis', kleur: '#10B981', beschrijving: 'Pompen, tabletten, vochtbalans' },
+    { id: 2, label: 'MBO Gevorderd', kleur: '#F59E0B', beschrijving: 'Complexere situaties, combinaties' },
+    { id: 3, label: 'HBO Basis', kleur: '#EF4444', beschrijving: 'Mg/kg doseringen, verdunning' },
+    { id: 4, label: 'HBO Gevorderd', kleur: '#8B5CF6', beschrijving: 'Complexe farmacologie, BSA, kalium' },
   ],
 };

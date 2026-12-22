@@ -49,6 +49,10 @@ const Storage = {
     this.set('progress', p);
   },
 
+  // Profiel
+  getProfile() { return this.get('profile', { naam: '', niveau: 'mbo', doel: 20 }); },
+  saveProfile(data) { this.set('profile', { ...this.getProfile(), ...data }); },
+
   // Instellingen
   getSettings() {
     return this.get('settings', {

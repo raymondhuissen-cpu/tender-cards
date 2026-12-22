@@ -87,7 +87,7 @@ const CALCS = {
     formulaId: 'mg-per-kg-dag',
   },
   verdunning: {
-    id: 'verdunning', icon: 'bi-beaker', color: '#FF9500', title: 'Verdunnen',
+    id: 'verdunning', icon: 'bi-funnel-fill', color: '#FF9500', title: 'Verdunnen',
     subtitle: 'Bereken onbekende verdunningswaarde',
     category: 'verdunning',
     formulaId: 'verdunning',
@@ -134,7 +134,7 @@ const CATEGORIES = [
   { id: 'infuus', icon: 'bi-droplet-fill', color: '#007AFF', label: 'Infuus & pompen', calcs: ['pompstand','toedieningsduur','eindtijd','druppelsnelheid','druppels_conversie'] },
   { id: 'medicatie', icon: 'bi-capsule-pill', color: '#34C759', label: 'Medicatie', calcs: ['tabletten','vloeibare_med','mg_per_ml'] },
   { id: 'dosering', icon: 'bi-calculator-fill', color: '#5856D6', label: 'Doseringen', calcs: ['mg_per_kg','mg_per_kg_dag','kalium_deficit'] },
-  { id: 'verdunning', icon: 'bi-beaker', color: '#FF9500', label: 'Verdunningen', calcs: ['verdunning'] },
+  { id: 'verdunning', icon: 'bi-funnel-fill', color: '#FF9500', label: 'Verdunningen', calcs: ['verdunning'] },
   { id: 'eenheden', icon: 'bi-rulers', color: '#32ADE6', label: 'Eenheden', calcs: ['eenheden'] },
   { id: 'vocht', icon: 'bi-water', color: '#30B0C7', label: 'Vochtbalans', calcs: ['vochtbalans','urineproductie'] },
   { id: 'lichaam', icon: 'bi-person-fill', color: '#FF2D55', label: 'Lichaam & gewicht', calcs: ['bmi','bsa'] },
@@ -159,9 +159,16 @@ const State = {
    VIEWS — renderfuncties
    ============================================= */
 
+function getGreeting(naam) {
+  const h = new Date().getHours();
+  const time = h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond';
+  return naam ? `${time}, ${naam.split(' ')[0]}` : 'Reken op de zorg';
+}
+
 function renderHome() {
   const favs = Storage.getFavorites();
   const recent = Storage.getRecent();
+  const profile = Storage.getProfile();
 
   return `
 <div class="main-content view-enter">
@@ -169,8 +176,8 @@ function renderHome() {
   <div class="home-header">
     <div class="home-logo-wrap"><i class="bi bi-heart-pulse-fill"></i></div>
     <div>
-      <div class="home-title">Reken op de zorg</div>
-      <div class="home-sub">Zeker rekenen. Veilige zorg.</div>
+      <div class="home-title">${getGreeting(profile.naam)}</div>
+      <div class="home-sub">${profile.naam ? (profile.niveau === 'hbo' ? 'HBO Verpleegkunde' : 'MBO Verpleegkunde') : 'Zeker rekenen. Veilige zorg.'}</div>
     </div>
   </div>
 
@@ -277,7 +284,7 @@ function renderCalc(calcId) {
 
   return `
 <div class="page-header">
-  <button class="back-btn" onclick="Router.navigate('category','${calc.category}')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
   <h1>${calc.title}</h1>
   <button class="fav-star" id="headerFavBtn" onclick="toggleFav('${calcId}', this)" title="${isFav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten'}" style="font-size:1.3rem;padding:4px 8px;background:none;border:none;color:var(--clr-primary)">${isFav ? '<i class="bi bi-star-fill" style="color:#FFB800"></i>' : '<i class="bi bi-star"></i>'}</button>
 </div>
@@ -1374,6 +1381,13 @@ function renderExercises() {
 }
 
 function renderExerciseStart() {
+  const profile = Storage.getProfile();
+  const p = Storage.getProgress();
+  const pct = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
+  const goalReached = p.total >= profile.doel && pct >= 80;
+  const defaultLevel = profile.niveau === 'hbo' ? 3 : 1;
+  if (State.exerciseLevel === 2 && !State._levelSetByUser) State.exerciseLevel = defaultLevel;
+
   return `
 <div class="page-header">
   <button class="back-btn" onclick="Router.navigate('home')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
@@ -1381,7 +1395,25 @@ function renderExerciseStart() {
 </div>
 <div class="main-content view-enter">
   <div class="exercise-start">
-    <p style="margin-bottom:16px;color:var(--clr-text-muted)">Oefen realistische verpleegkundige rekensituaties en leer van je fouten.</p>
+
+    ${goalReached ? `
+    <div style="background:linear-gradient(135deg,#FFB800,#FF6B00);border-radius:var(--radius-xl);padding:16px;color:#fff;text-align:center;margin-bottom:16px">
+      <div style="font-size:2rem">🎓</div>
+      <div style="font-weight:800;font-size:1rem;margin:4px 0">Doel bereikt${profile.naam ? ', ' + profile.naam.split(' ')[0] : ''}!</div>
+      <div style="font-size:0.8rem;opacity:0.9">${p.total} oefeningen · ${pct}% score · ${profile.niveau.toUpperCase()} niveau</div>
+      <button onclick="Router.navigate('certificate')" style="margin-top:10px;background:rgba(255,255,255,0.25);border:none;color:#fff;padding:8px 18px;border-radius:20px;font-size:0.85rem;font-weight:600;cursor:pointer">Bekijk certificaat</button>
+    </div>` : `
+    <div style="background:var(--clr-surface);border-radius:var(--radius-xl);padding:14px 16px;margin-bottom:16px;box-shadow:var(--shadow-sm)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:0.8rem;font-weight:600;color:var(--clr-text-secondary)">VOORTGANG NAAR DOEL</span>
+        <span style="font-size:0.8rem;color:var(--clr-primary);font-weight:600">${p.total} / ${profile.doel} oefeningen</span>
+      </div>
+      <div style="background:var(--clr-fill);border-radius:4px;height:8px">
+        <div style="background:var(--clr-primary);height:8px;border-radius:4px;width:${Math.min(100,Math.round(p.total/profile.doel*100))}%;transition:width 0.4s"></div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--clr-text-muted);margin-top:6px">Bereik ${profile.doel} oefeningen met ≥80% score voor je certificaat</div>
+    </div>`}
+
     <div class="section-title">Kies een onderwerp</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
       <button class="quick-chip ${!State.exerciseCategory ? 'active' : ''}" onclick="State.exerciseCategory=null;this.closest('.main-content').querySelectorAll('.quick-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Alles</button>
@@ -1391,9 +1423,9 @@ function renderExerciseStart() {
     <div class="section-title">Niveau</div>
     <div class="level-grid">
       ${Exercises.levels.map(lvl => `
-      <button class="level-btn ${State.exerciseLevel === lvl.id ? 'selected' : ''}" onclick="State.exerciseLevel=${lvl.id};document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')">
-        <div style="font-size:1.25rem;margin-bottom:4px">&#${9311+lvl.id};</div>
-        ${lvl.label}
+      <button class="level-btn ${State.exerciseLevel === lvl.id ? 'selected' : ''}" onclick="State.exerciseLevel=${lvl.id};State._levelSetByUser=true;document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')">
+        <div style="font-size:1.1rem;font-weight:700;color:${lvl.kleur}">${lvl.label}</div>
+        <div style="font-size:0.7rem;color:var(--clr-text-muted);margin-top:2px">${lvl.beschrijving}</div>
       </button>`).join('')}
     </div>
     <button class="calc-btn" onclick="startExercise()"><i class="bi bi-play-fill"></i> Start oefensessie</button>
@@ -1639,13 +1671,16 @@ function renderFavorites() {
     <p>Nog geen favorieten.</p>
     <p class="text-muted">Tik op <i class="bi bi-star"></i> bij een berekening om die hier op te slaan.</p>
   </div>` : `
-  <div class="calc-list" style="margin-top:16px">
+  <div class="calc-list list-view" style="margin-top:16px">
     ${favs.map(id => {
       const c = CALCS[id];
       if (!c) return '';
       return `<button class="calc-list-item" onclick="Router.navigate('calc','${id}')">
         <div class="item-icon" style="background:${c.color}"><i class="bi ${c.icon}"></i></div>
-        <div class="item-info"><div class="item-name">${c.title}</div><div class="item-sub">${c.subtitle}</div></div>
+        <div class="item-info">
+          <div class="item-name">${c.title}</div>
+          <div class="item-sub">${c.subtitle}</div>
+        </div>
         <button class="fav-star" onclick="event.stopPropagation();Storage.removeFavorite('${id}');Router.navigate('favorites')" title="Verwijder"><i class="bi bi-star-fill" style="color:#FFB800"></i></button>
         <i class="bi bi-chevron-right item-arrow"></i>
       </button>`;
@@ -1658,15 +1693,94 @@ function renderFavorites() {
    SETTINGS / PROFIEL VIEW
    ============================================= */
 
+function renderCertificate() {
+  const profile = Storage.getProfile();
+  const p = Storage.getProgress();
+  const pct = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
+  const today = new Date().toLocaleDateString('nl-NL', { day:'numeric', month:'long', year:'numeric' });
+  const niveauLabel = profile.niveau === 'hbo' ? 'HBO Verpleegkunde' : 'MBO Verpleegkunde';
+  return `
+<div class="page-header">
+  <button class="back-btn" onclick="Router.navigate('exercises')" aria-label="Terug"><i class="bi bi-chevron-left"></i></button>
+  <h1>Certificaat</h1>
+</div>
+<div class="main-content view-enter">
+  <div style="background:linear-gradient(145deg,#1A73E8,#005BBB);border-radius:var(--radius-xl);padding:28px 24px;text-align:center;color:#fff;margin-bottom:16px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-20px;right:-20px;font-size:5rem;opacity:0.1">🎓</div>
+    <div style="font-size:2.8rem;margin-bottom:8px">🎓</div>
+    <div style="font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;opacity:0.8;margin-bottom:6px">Certificaat van deelname</div>
+    <div style="font-size:0.9rem;opacity:0.9">Reken op de zorg</div>
+  </div>
+
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);padding:24px;text-align:center;box-shadow:var(--shadow-sm);margin-bottom:12px">
+    <div style="font-size:1.5rem;font-weight:800;margin-bottom:4px">${profile.naam || 'Gebruiker'}</div>
+    <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-bottom:20px">${niveauLabel}</div>
+    <div style="font-size:0.8rem;color:var(--clr-text-muted);margin-bottom:6px">heeft succesvol afgerond:</div>
+    <div style="font-size:1rem;font-weight:700;color:var(--clr-primary);margin-bottom:16px">Verpleegkundige Rekenvaardigheden</div>
+    <div style="display:flex;justify-content:center;gap:28px;margin-bottom:20px">
+      <div>
+        <div style="font-size:1.6rem;font-weight:800;color:#34C759">${pct}%</div>
+        <div style="font-size:0.72rem;color:var(--clr-text-muted)">score</div>
+      </div>
+      <div style="width:1px;background:var(--clr-border)"></div>
+      <div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--clr-primary)">${p.total}</div>
+        <div style="font-size:0.72rem;color:var(--clr-text-muted)">oefeningen</div>
+      </div>
+      <div style="width:1px;background:var(--clr-border)"></div>
+      <div>
+        <div style="font-size:1.6rem;font-weight:800;color:#FF9500">${p.correct}</div>
+        <div style="font-size:0.72rem;color:var(--clr-text-muted)">correct</div>
+      </div>
+    </div>
+    <div style="font-size:0.78rem;color:var(--clr-text-muted)">${today}</div>
+  </div>
+
+  <button class="calc-btn" onclick="Router.navigate('exercises')"><i class="bi bi-arrow-left"></i> Terug naar oefeningen</button>
+</div>`;
+}
+
+function saveProfileData() {
+  const naam = document.getElementById('profileNaam')?.value?.trim() || '';
+  const niveau = document.getElementById('profileNiveau')?.value || 'mbo';
+  Storage.saveProfile({ naam, niveau });
+  Router.navigate('profile');
+}
+
 function renderProfile() {
   const settings = Storage.getSettings();
   const p = Storage.getProgress();
+  const profile = Storage.getProfile();
+  const initials = profile.naam ? profile.naam.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2) : '?';
   return `
 <div class="page-header">
-  <h1>Instellingen</h1>
+  <h1>Profiel</h1>
 </div>
 <div class="main-content view-enter">
-  <div class="section-title">Weergave</div>
+  <div class="section-title">Mijn profiel</div>
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:20px 16px;margin-bottom:4px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--clr-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:700;flex-shrink:0">${initials}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:1rem">${profile.naam || 'Voer je naam in'}</div>
+        <div style="font-size:0.8rem;color:var(--clr-text-muted)">${profile.niveau === 'hbo' ? 'HBO Verpleegkunde' : 'MBO Verpleegkunde'}</div>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label" style="font-size:13px">Naam</label>
+      <input class="form-input" id="profileNaam" type="text" placeholder="Jouw naam" value="${profile.naam || ''}" style="font-size:15px">
+    </div>
+    <div class="form-group" style="margin-bottom:0">
+      <label class="form-label" style="font-size:13px">Opleidingsniveau</label>
+      <select class="form-select" id="profileNiveau" style="width:100%;padding:13px 16px;font-size:15px">
+        <option value="mbo" ${profile.niveau==='mbo'?'selected':''}>MBO Verpleegkunde</option>
+        <option value="hbo" ${profile.niveau==='hbo'?'selected':''}>HBO Verpleegkunde</option>
+      </select>
+    </div>
+    <button class="calc-btn" style="margin-top:14px" onclick="saveProfileData()"><i class="bi bi-check-lg"></i> Opslaan</button>
+  </div>
+
+  <div class="section-title" style="margin-top:20px">Weergave</div>
   <div style="background:var(--clr-surface);border:1.5px solid var(--clr-border-light);border-radius:var(--radius-lg);padding:0 16px">
     <div class="setting-item">
       <div><div class="setting-label">Donkere modus</div><div class="setting-sub">Automatisch, licht of donker</div></div>
@@ -1790,6 +1904,7 @@ const App = {
       case 'formulas': html = renderFormulasView(); break;
       case 'favorites': html = renderFavorites(); break;
       case 'profile': html = renderProfile(); break;
+      case 'certificate': html = renderCertificate(); break;
       default: html = renderHome();
     }
 
