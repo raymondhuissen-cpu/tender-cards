@@ -1,0 +1,17 @@
+{
+  "name": "Reken op de zorg",
+  "short_name": "Rekenhulp",
+  "description": "Medische rekenhulp voor verpleegkundigen en verzorgenden",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#007AFF",
+  "theme_color": "#007AFF",
+  "orientation": "portrait-primary",
+  "lang": "nl",
+  "dir": "ltr",
+  "icons": [
+    {"src": "./icon-192.svg", "type": "image/svg+xml", "sizes": "192x192", "purpose": "any"},
+    {"src": "./icon-512.svg", "type": "image/svg+xml", "sizes": "512x512", "purpose": "maskable"}
+  ],
+  "categories": ["medical", "utilities", "education"]
+}
