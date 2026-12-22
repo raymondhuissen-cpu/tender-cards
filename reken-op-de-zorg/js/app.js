@@ -3,13 +3,27 @@
 /* =============================================
    ROUTER
    ============================================= */
+const ALLOWED_VIEWS = new Set([
+  'home','category','calc','exercises','formulas','favorites','profile','certificate','legal'
+]);
+
 const Router = {
   currentView: null,
   currentParams: {},
 
   navigate(view, params = {}) {
+    // Whitelist: voorkomt open redirect via hash-manipulatie
+    if (!ALLOWED_VIEWS.has(view)) { view = 'home'; }
+    // Normaliseer string params naar object
+    if (typeof params === 'string') params = { 0: params };
+    // Sanitize params: alleen alfanumeriek + underscore (geen URL-injectie)
+    const clean = {};
+    Object.keys(params).forEach(k => {
+      const v = String(params[k]);
+      clean[k] = /^[\w-]{0,64}$/.test(v) ? v : '';
+    });
     this.currentView = view;
-    this.currentParams = params;
+    this.currentParams = clean;
     App.render();
     window.scrollTo(0, 0);
   },
