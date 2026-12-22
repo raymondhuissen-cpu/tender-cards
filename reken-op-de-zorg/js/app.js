@@ -1385,8 +1385,7 @@ function renderExerciseStart() {
   const p = Storage.getProgress();
   const pct = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
   const goalReached = p.total >= profile.doel && pct >= 80;
-  const defaultLevel = profile.niveau === 'hbo' ? 3 : 1;
-  if (State.exerciseLevel === 2 && !State._levelSetByUser) State.exerciseLevel = defaultLevel;
+  if (!State._levelSetByUser) State.exerciseLevel = State.exerciseLevel || 1;
 
   return `
 <div class="page-header">
