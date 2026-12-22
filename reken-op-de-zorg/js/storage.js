@@ -53,6 +53,16 @@ const Storage = {
   getProfile() { return this.get('profile', { naam: '', niveau: 'mbo', doel: 20 }); },
   saveProfile(data) { this.set('profile', { ...this.getProfile(), ...data }); },
 
+  // Toestemming
+  hasConsented() { return this.get('consent_v1', false); },
+  setConsented() { this.set('consent_v1', true); },
+
+  // Alle data verwijderen
+  deleteAllData() {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(this.PREFIX));
+    keys.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+  },
+
   // Instellingen
   getSettings() {
     return this.get('settings', {

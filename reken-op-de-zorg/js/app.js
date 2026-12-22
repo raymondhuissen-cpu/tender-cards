@@ -1692,6 +1692,87 @@ function renderFavorites() {
    SETTINGS / PROFIEL VIEW
    ============================================= */
 
+/* =============================================
+   JURIDISCH / PRIVACY / VOORWAARDEN
+   ============================================= */
+
+function renderLegal(type) {
+  const types = {
+    privacy: {
+      title: 'Privacybeleid',
+      icon: 'bi-shield-check',
+      content: `
+        <h3 style="font-size:1rem;font-weight:700;margin:0 0 8px">Wat we opslaan</h3>
+        <p>Reken op de zorg slaat uitsluitend gegevens op in de lokale opslag (localStorage) van jouw eigen apparaat. Er worden <strong>geen gegevens naar een server of derde partijen verzonden.</strong></p>
+        <ul style="margin:8px 0 0 16px;line-height:1.9">
+          <li>Naam en opleidingsniveau (alleen als je die invult)</li>
+          <li>Oefenvoortgang en scores</li>
+          <li>Favorieten en recente berekeningen</li>
+          <li>App-instellingen (thema, modus)</li>
+        </ul>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Geen tracking</h3>
+        <p>We gebruiken geen analytics, advertentietrackers of externe cookies. Bootstrap Icons wordt geladen via een CDN (cdn.jsdelivr.net) — hierbij wordt je IP-adres mogelijk gelogd door die CDN.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Jouw rechten (AVG/GDPR)</h3>
+        <p>Je kunt je gegevens op elk moment inzien, corrigeren of verwijderen via <strong>Instellingen → Verwijder al mijn gegevens</strong>. Omdat alles lokaal staat, is er geen accountverwijderingsverzoek nodig.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Leeftijd</h3>
+        <p>Deze app is bedoeld voor verpleegkundigen en zorgstudenten van 16 jaar en ouder. We verzamelen bewust geen gegevens van minderjarigen.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Contact</h3>
+        <p>Vragen over privacy? Mail naar: <strong>info@rekenopzorg.nl</strong></p>
+        <p style="margin-top:8px;color:var(--clr-text-muted);font-size:0.8rem">Versie 1.0 · Laatste update: december 2024</p>
+      `,
+    },
+    terms: {
+      title: 'Gebruiksvoorwaarden',
+      icon: 'bi-file-text',
+      content: `
+        <h3 style="font-size:1rem;font-weight:700;margin:0 0 8px">Doel van de app</h3>
+        <p>Reken op de zorg is een rekenhulpmiddel voor verpleegkundigen en zorgstudenten. De app ondersteunt rekenvaardigheden, maar vervangt <strong>nooit</strong> professioneel medisch oordeel, geldende protocollen of het voorschrift van een arts.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Disclaimer</h3>
+        <p>Controleer elke berekening altijd met het geldende protocol en het voorschrift. De ontwikkelaar aanvaardt geen aansprakelijkheid voor schade die voortvloeit uit het gebruik van deze app in een klinische situatie.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Geen medisch advies</h3>
+        <p>De app bevat geen diagnostiek, behandeladvies of medicatieaanbevelingen. Alle formules zijn deterministisch en gebaseerd op standaard verpleegkundige rekenwijzen.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Leeftijd</h3>
+        <p>Gebruik is bedoeld voor personen van 16 jaar en ouder in een opleiding of beroep in de gezondheidszorg.</p>
+        <h3 style="font-size:1rem;font-weight:700;margin:16px 0 8px">Intellectueel eigendom</h3>
+        <p>De inhoud en code van deze app zijn eigendom van de ontwikkelaar. Bootstrap Icons valt onder de MIT-licentie.</p>
+        <p style="margin-top:8px;color:var(--clr-text-muted);font-size:0.8rem">Versie 1.0 · Laatste update: december 2024</p>
+      `,
+    },
+  };
+
+  const doc = types[type] || types.privacy;
+  return `
+<div class="page-header">
+  <button class="back-btn" onclick="Router.navigate('profile')" aria-label="Terug naar instellingen"><i class="bi bi-chevron-left"></i></button>
+  <h1>${doc.title}</h1>
+</div>
+<div class="main-content view-enter">
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);padding:20px 16px;box-shadow:var(--shadow-sm);font-size:0.875rem;line-height:1.7;color:var(--clr-text)">
+    ${doc.content}
+  </div>
+</div>`;
+}
+
+function showConsentBanner() {
+  if (Storage.hasConsented()) return;
+  const banner = document.createElement('div');
+  banner.id = 'consentBanner';
+  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-modal', 'true');
+  banner.setAttribute('aria-label', 'Toestemming voor lokale opslag');
+  banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--clr-surface);border-top:1px solid var(--clr-border);padding:16px 20px 32px;box-shadow:0 -4px 24px rgba(0,0,0,0.12)';
+  banner.innerHTML = `
+    <div style="max-width:480px;margin:0 auto">
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px"><i class="bi bi-shield-check" style="color:var(--clr-primary);margin-right:6px"></i>Jouw gegevens</div>
+      <p style="font-size:0.82rem;color:var(--clr-text-secondary);line-height:1.5;margin-bottom:12px">Deze app slaat je naam, voortgang en instellingen <strong>alleen op je eigen apparaat</strong> op. Niets gaat naar een server. Geen cookies, geen tracking.</p>
+      <div style="display:flex;gap:8px">
+        <button onclick="document.getElementById('consentBanner').remove();Storage.setConsented()" style="flex:1;background:var(--clr-primary);color:#fff;border:none;border-radius:10px;padding:11px;font-size:0.875rem;font-weight:600;cursor:pointer">Begrepen</button>
+        <button onclick="Router.navigate('legal','privacy')" style="background:var(--clr-fill);color:var(--clr-text);border:none;border-radius:10px;padding:11px 14px;font-size:0.875rem;cursor:pointer">Meer info</button>
+      </div>
+    </div>`;
+  document.body.appendChild(banner);
+}
+
 function renderCertificate() {
   const profile = Storage.getProfile();
   const p = Storage.getProgress();
@@ -1815,12 +1896,35 @@ function renderProfile() {
     ${p.total > 0 ? `<button class="reset-btn" style="margin-top:12px" onclick="if(confirm('Weet je zeker dat je je voortgang wil wissen?')){Storage.set('progress',{total:0,correct:0,byCategory:{}});Router.navigate('profile')}">Voortgang wissen</button>` : ''}
   </div>
 
-  <div class="section-title" style="margin-top:20px">ℹ️ Over de app</div>
-  <div style="background:var(--clr-surface);border:1.5px solid var(--clr-border-light);border-radius:var(--radius-lg);padding:16px;font-size:0.875rem;color:var(--clr-text-muted);line-height:1.6">
-    <p><strong>Reken op de zorg</strong></p>
-    <p>Zeker rekenen. Veilige zorg.</p>
-    <p style="margin-top:8px">Rekenhulpmiddel voor verpleegkundigen en zorgstudenten. Alle berekeningen gebruiken vaste, deterministische formules.</p>
-    <p style="margin-top:8px">Geen AI voor berekeningen. Controleer altijd met het voorschrift en het geldende protocol.</p>
+  <div class="section-title" style="margin-top:20px">Juridisch & privacy</div>
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden">
+    <button onclick="Router.navigate('legal','privacy')" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:none;border-bottom:1px solid var(--clr-border-light);cursor:pointer;text-align:left">
+      <i class="bi bi-shield-check" style="color:var(--clr-primary);font-size:1.1rem;width:20px"></i>
+      <span style="flex:1;font-size:0.9rem;color:var(--clr-text)">Privacybeleid</span>
+      <i class="bi bi-chevron-right" style="color:var(--clr-text-muted);font-size:0.8rem"></i>
+    </button>
+    <button onclick="Router.navigate('legal','terms')" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:none;cursor:pointer;text-align:left">
+      <i class="bi bi-file-text" style="color:var(--clr-primary);font-size:1.1rem;width:20px"></i>
+      <span style="flex:1;font-size:0.9rem;color:var(--clr-text)">Gebruiksvoorwaarden</span>
+      <i class="bi bi-chevron-right" style="color:var(--clr-text-muted);font-size:0.8rem"></i>
+    </button>
+  </div>
+
+  <div class="section-title" style="margin-top:20px">Gegevens</div>
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:14px 16px">
+    <p style="font-size:0.82rem;color:var(--clr-text-muted);line-height:1.5;margin-bottom:12px">Al je gegevens staan uitsluitend op dit apparaat. Niets wordt naar een server gestuurd. Je kunt alles verwijderen via de knop hieronder.</p>
+    <button class="reset-btn" onclick="if(confirm('Weet je zeker dat je ALLE gegevens wil verwijderen? Dit kan niet ongedaan worden gemaakt.')){Storage.deleteAllData();Router.navigate('home')}" style="width:100%;background:var(--clr-error-bg,rgba(255,45,85,0.08));color:var(--clr-error,#FF2D55);border:1.5px solid var(--clr-error,#FF2D55)">
+      <i class="bi bi-trash3"></i> Verwijder al mijn gegevens
+    </button>
+  </div>
+
+  <div class="section-title" style="margin-top:20px">Over de app</div>
+  <div style="background:var(--clr-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:16px;font-size:0.875rem;line-height:1.7">
+    <p style="font-weight:700;margin-bottom:4px">Reken op de zorg</p>
+    <p style="color:var(--clr-text-muted);font-size:0.8rem">Versie 1.0 · december 2024</p>
+    <p style="margin-top:10px;color:var(--clr-text-secondary)">Rekenhulpmiddel voor verpleegkundigen en zorgstudenten. Alle berekeningen zijn deterministisch — geen AI, geen aannames.</p>
+    <p style="margin-top:8px;color:var(--clr-warning);font-size:0.8rem"><i class="bi bi-exclamation-triangle-fill"></i> Controleer altijd met het voorschrift en het geldende protocol.</p>
+    <p style="margin-top:10px;font-size:0.8rem;color:var(--clr-text-muted)">Contact: <strong>info@rekenopzorg.nl</strong></p>
   </div>
 </div>`;
 }
@@ -1904,6 +2008,7 @@ const App = {
       case 'favorites': html = renderFavorites(); break;
       case 'profile': html = renderProfile(); break;
       case 'certificate': html = renderCertificate(); break;
+      case 'legal': html = renderLegal(currentParams[0]); break;
       default: html = renderHome();
     }
 
@@ -1950,6 +2055,7 @@ const App = {
 // ---- GLOBAL INIT ----
 document.addEventListener('DOMContentLoaded', () => {
   Router.navigate('home');
+  setTimeout(showConsentBanner, 800);
 
   // Setup tab switching (override to also track current tab)
   const origST = window.switchTab;
